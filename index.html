@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ดิน–พืช–ปุ๋ย ตามหลักเศรษฐกิจพอเพียง</title>
+<meta name="description" content="ระบบความรู้ดิน–พืช–ปุ๋ย ตามหลักปรัชญาของเศรษฐกิจพอเพียง: ปฏิทินปุ๋ยพืชเศรษฐกิจ 9 ชนิด แผนที่ชุดดินจริง 77 จังหวัด กรมพัฒนาที่ดิน และคลังความรู้ชุดดินไทย 346 ชุด">
+<meta name="theme-color" content="#0A1424">
+<meta property="og:title" content="ระบบความรู้ดิน–พืช–ปุ๋ย ตามหลักเศรษฐกิจพอเพียง">
+<meta property="og:description" content="ปฏิทินเพาะปลูกและปุ๋ยพืชเศรษฐกิจ 9 ชนิด แผนที่ชุดดินจริง 77 จังหวัด (กพด. 1:25,000) และดัชนีบัตรชุดดินไทย 346 ชุด">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1424'/%3E%3Cpath d='M32 12c-9 6-14 14-14 23 0 8 6 15 14 17 8-2 14-9 14-17 0-9-5-17-14-23z' fill='%232DD4BF'/%3E%3Cpath d='M32 18v34' stroke='%230A1424' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>/* Leaflet 1.9.4 */
+/* required styles */
+
+.leaflet-pane,
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-tile-container,
+.leaflet-pane > svg,
+.leaflet-pane > canvas,
+.leaflet-zoom-box,
+.leaflet-image-layer,
+.leaflet-layer {
+	position: absolute;
+	left: 0;
+	top: 0;
+	}
+.leaflet-container {
+	overflow: hidden;
+	}
+.leaflet-tile,
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	-webkit-user-select: none;
+	   -moz-user-select: none;
+	        user-select: none;
+	  -webkit-user-drag: none;
+	}
+/* Prevents IE11 from highlighting tiles in blue */
+.leaflet-tile::selection {
+	background: transparent;
+}
+/* Safari renders non-retina tile on retina better with this, but Chrome is worse */
+.leaflet-safari .leaflet-tile {
+	image-rendering: -webkit-optimize-contrast;
+	}
+/* hack that prevents hw layers "stretching" when loading new tiles */
+.leaflet-safari .leaflet-tile-container {
+	width: 1600px;
+	height: 1600px;
+	-webkit-transform-origin: 0 0;
+	}
+.leaflet-marker-icon,
+.leaflet-marker-shadow {
+	display: block;
+	}
+/* .leaflet-container svg: reset svg max-width decleration shipped in Joomla! (joomla.org) 3.x */
+/* .leaflet-container img: map is broken in FF if you have max-width: 100% on tiles */
+.leaflet-container .leaflet-overlay-pane svg {
+	max-width: none !important;
+	max-height: none !important;
+	}
+.leaflet-container .leaflet-marker-pane img,
+.leaflet-container .leaflet-shadow-pane img,
+.leaflet-container .leaflet-tile-pane img,
+.leaflet-container img.leaflet-image-layer,
+.leaflet-container .leaflet-tile {
+	max-width: none !important;
+	max-height: none !important;
+	width: auto;
+	padding: 0;
+	}
+
+.leaflet-container img.leaflet-tile {
+	/* See: https://bugs.chromium.org/p/chromium/issues/detail?id=600120 */
+	mix-blend-mode: plus-lighter;
+}
+
+.leaflet-container.leaflet-touch-zoom {
+	-ms-touch-action: pan-x pan-y;
+	touch-action: pan-x pan-y;
+	}
+.leaflet-container.leaflet-touch-drag {
+	-ms-touch-action: pinch-zoom;
+	/* Fallback for FF which doesn't support pinch-zoom */
+	touch-action: none;
+	touch-action: pinch-zoom;
+}
+.leaflet-container.leaflet-touch-drag.leaflet-touch-zoom {
+	-ms-touch-action: none;
+	touch-action: none;
+}
+.leaflet-container {
+	-webkit-tap-highlight-color: transparent;
+}
+.leaflet-container a {
+	-webkit-tap-highlight-color: rgba(51, 181, 229, 0.4);
+}
+.leaflet-tile {
+	filter: inherit;
+	visibility: hidden;
+	}
+.leaflet-tile-loaded {
+	visibility: inherit;
+	}
+.leaflet-zoom-box {
+	width: 0;
+	height: 0;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	z-index: 800;
+	}
+/* workaround for https://bugzilla.mozilla.org/show_bug.cgi?id=888319 */
+.leaflet-overlay-pane svg {
+	-moz-user-select: none;
+	}
+
+.leaflet-pane         { z-index: 400; }
+
+.leaflet-tile-pane    { z-index: 200; }
+.leaflet-overlay-pane { z-index: 400; }
+.leaflet-shadow-pane  { z-index: 500; }
+.leaflet-marker-pane  { z-index: 600; }
+.leaflet-tooltip-pane   { z-index: 650; }
+.leaflet-popup-pane   { z-index: 700; }
+
+.leaflet-map-pane canvas { z-index: 100; }
+.leaflet-map-pane svg    { z-index: 200; }
+
+.leaflet-vml-shape {
+	width: 1px;
+	height: 1px;
+	}
+.lvml {
+	behavior: url(#default#VML);
+	display: inline-block;
+	position: absolute;
+	}
+
+
+/* control positioning */
+
+.leaflet-control {
+	position: relative;
+	z-index: 800;
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+.leaflet-top,
+.leaflet-bottom {
+	position: absolute;
+	z-index: 1000;
+	pointer-events: none;
+	}
+.leaflet-top {
+	top: 0;
+	}
+.leaflet-right {
+	right: 0;
+	}
+.leaflet-bottom {
+	bottom: 0;
+	}
+.leaflet-left {
+	left: 0;
+	}
+.leaflet-control {
+	float: left;
+	clear: both;
+	}
+.leaflet-right .leaflet-control {
+	float: right;
+	}
+.leaflet-top .leaflet-control {
+	margin-top: 10px;
+	}
+.leaflet-bottom .leaflet-control {
+	margin-bottom: 10px;
+	}
+.leaflet-left .leaflet-control {
+	margin-left: 10px;
+	}
+.leaflet-right .leaflet-control {
+	margin-right: 10px;
+	}
+
+
+/* zoom and fade animations */
+
+.leaflet-fade-anim .leaflet-popup {
+	opacity: 0;
+	-webkit-transition: opacity 0.2s linear;
+	   -moz-transition: opacity 0.2s linear;
+	        transition: opacity 0.2s linear;
+	}
+.leaflet-fade-anim .leaflet-map-pane .leaflet-popup {
+	opacity: 1;
+	}
+.leaflet-zoom-animated {
+	-webkit-transform-origin: 0 0;
+	    -ms-transform-origin: 0 0;
+	        transform-origin: 0 0;
+	}
+svg.leaflet-zoom-animated {
+	will-change: transform;
+}
+
+.leaflet-zoom-anim .leaflet-zoom-animated {
+	-webkit-transition: -webkit-transform 0.25s cubic-bezier(0,0,0.25,1);
+	   -moz-transition:    -moz-transform 0.25s cubic-bezier(0,0,0.25,1);
+	        transition:         transform 0.25s cubic-bezier(0,0,0.25,1);
+	}
+.leaflet-zoom-anim .leaflet-tile,
+.leaflet-pan-anim .leaflet-tile {
+	-webkit-transition: none;
+	   -moz-transition: none;
+	        transition: none;
+	}
+
+.leaflet-zoom-anim .leaflet-zoom-hide {
+	visibility: hidden;
+	}
+
+
+/* cursors */
+
+.leaflet-interactive {
+	cursor: pointer;
+	}
+.leaflet-grab {
+	cursor: -webkit-grab;
+	cursor:    -moz-grab;
+	cursor:         grab;
+	}
+.leaflet-crosshair,
+.leaflet-crosshair .leaflet-interactive {
+	cursor: crosshair;
+	}
+.leaflet-popup-pane,
+.leaflet-control {
+	cursor: auto;
+	}
+.leaflet-dragging .leaflet-grab,
+.leaflet-dragging .leaflet-grab .leaflet-interactive,
+.leaflet-dragging .leaflet-marker-draggable {
+	cursor: move;
+	cursor: -webkit-grabbing;
+	cursor:    -moz-grabbing;
+	cursor:         grabbing;
+	}
+
+/* marker & overlays interactivity */
+.leaflet-marker-icon,
+.leaflet-marker-shadow,
+.leaflet-image-layer,
+.leaflet-pane > svg path,
+.leaflet-tile-container {
+	pointer-events: none;
+	}
+
+.leaflet-marker-icon.leaflet-interactive,
+.leaflet-image-layer.leaflet-interactive,
+.leaflet-pane > svg path.leaflet-interactive,
+svg.leaflet-image-layer.leaflet-interactive path {
+	pointer-events: visiblePainted; /* IE 9-10 doesn't have auto */
+	pointer-events: auto;
+	}
+
+/* visual tweaks */
+
+.leaflet-container {
+	background: #ddd;
+	outline-offset: 1px;
+	}
+.leaflet-container a {
+	color: #0078A8;
+	}
+.leaflet-zoom-box {
+	border: 2px dotted #38f;
+	background: rgba(255,255,255,0.5);
+	}
+
+
+/* general typography */
+.leaflet-container {
+	font-family: "Helvetica Neue", Arial, Helvetica, sans-serif;
+	font-size: 12px;
+	font-size: 0.75rem;
+	line-height: 1.5;
+	}
+
+
+/* general toolbar styles */
+
+.leaflet-bar {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.65);
+	border-radius: 4px;
+	}
+.leaflet-bar a {
+	background-color: #fff;
+	border-bottom: 1px solid #ccc;
+	width: 26px;
+	height: 26px;
+	line-height: 26px;
+	display: block;
+	text-align: center;
+	text-decoration: none;
+	color: black;
+	}
+.leaflet-bar a,
+.leaflet-control-layers-toggle {
+	background-position: 50% 50%;
+	background-repeat: no-repeat;
+	display: block;
+	}
+.leaflet-bar a:hover,
+.leaflet-bar a:focus {
+	background-color: #f4f4f4;
+	}
+.leaflet-bar a:first-child {
+	border-top-left-radius: 4px;
+	border-top-right-radius: 4px;
+	}
+.leaflet-bar a:last-child {
+	border-bottom-left-radius: 4px;
+	border-bottom-right-radius: 4px;
+	border-bottom: none;
+	}
+.leaflet-bar a.leaflet-disabled {
+	cursor: default;
+	background-color: #f4f4f4;
+	color: #bbb;
+	}
+
+.leaflet-touch .leaflet-bar a {
+	width: 30px;
+	height: 30px;
+	line-height: 30px;
+	}
+.leaflet-touch .leaflet-bar a:first-child {
+	border-top-left-radius: 2px;
+	border-top-right-radius: 2px;
+	}
+.leaflet-touch .leaflet-bar a:last-child {
+	border-bottom-left-radius: 2px;
+	border-bottom-right-radius: 2px;
+	}
+
+/* zoom control */
+
+.leaflet-control-zoom-in,
+.leaflet-control-zoom-out {
+	font: bold 18px 'Lucida Console', Monaco, monospace;
+	text-indent: 1px;
+	}
+
+.leaflet-touch .leaflet-control-zoom-in, .leaflet-touch .leaflet-control-zoom-out  {
+	font-size: 22px;
+	}
+
+
+/* layers control */
+
+.leaflet-control-layers {
+	box-shadow: 0 1px 5px rgba(0,0,0,0.4);
+	background: #fff;
+	border-radius: 5px;
+	}
+.leaflet-control-layers-toggle {
+	background-image: url(https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/layers.png);
+	width: 36px;
+	height: 36px;
+	}
+.leaflet-retina .leaflet-control-layers-toggle {
+	background-image: url(https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/layers-2x.png);
+	background-size: 26px 26px;
+	}
+.leaflet-touch .leaflet-control-layers-toggle {
+	width: 44px;
+	height: 44px;
+	}
+.leaflet-control-layers .leaflet-control-layers-list,
+.leaflet-control-layers-expanded .leaflet-control-layers-toggle {
+	display: none;
+	}
+.leaflet-control-layers-expanded .leaflet-control-layers-list {
+	display: block;
+	position: relative;
+	}
+.leaflet-control-layers-expanded {
+	padding: 6px 10px 6px 6px;
+	color: #333;
+	background: #fff;
+	}
+.leaflet-control-layers-scrollbar {
+	overflow-y: scroll;
+	overflow-x: hidden;
+	padding-right: 5px;
+	}
+.leaflet-control-layers-selector {
+	margin-top: 2px;
+	position: relative;
+	top: 1px;
+	}
+.leaflet-control-layers label {
+	display: block;
+	font-size: 13px;
+	font-size: 1.08333em;
+	}
+.leaflet-control-layers-separator {
+	height: 0;
+	border-top: 1px solid #ddd;
+	margin: 5px -10px 5px -6px;
+	}
+
+/* Default icon URLs */
+.leaflet-default-icon-path { /* used only in path-guessing heuristic, see L.Icon.Default */
+	background-image: url(https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/images/marker-icon.png);
+	}
+
+
+/* attribution and scale controls */
+
+.leaflet-container .leaflet-control-attribution {
+	background: #fff;
+	background: rgba(255, 255, 255, 0.8);
+	margin: 0;
+	}
+.leaflet-control-attribution,
+.leaflet-control-scale-line {
+	padding: 0 5px;
+	color: #333;
+	line-height: 1.4;
+	}
+.leaflet-control-attribution a {
+	text-decoration: none;
+	}
+.leaflet-control-attribution a:hover,
+.leaflet-control-attribution a:focus {
+	text-decoration: underline;
+	}
+.leaflet-attribution-flag {
+	display: inline !important;
+	vertical-align: baseline !important;
+	width: 1em;
+	height: 0.6669em;
+	}
+.leaflet-left .leaflet-control-scale {
+	margin-left: 5px;
+	}
+.leaflet-bottom .leaflet-control-scale {
+	margin-bottom: 5px;
+	}
+.leaflet-control-scale-line {
+	border: 2px solid #777;
+	border-top: none;
+	line-height: 1.1;
+	padding: 2px 5px 1px;
+	white-space: nowrap;
+	-moz-box-sizing: border-box;
+	     box-sizing: border-box;
+	background: rgba(255, 255, 255, 0.8);
+	text-shadow: 1px 1px #fff;
+	}
+.leaflet-control-scale-line:not(:first-child) {
+	border-top: 2px solid #777;
+	border-bottom: none;
+	margin-top: -2px;
+	}
+.leaflet-control-scale-line:not(:first-child):not(:last-child) {
+	border-bottom: 2px solid #777;
+	}
+
+.leaflet-touch .leaflet-control-attribution,
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	box-shadow: none;
+	}
+.leaflet-touch .leaflet-control-layers,
+.leaflet-touch .leaflet-bar {
+	border: 2px solid rgba(0,0,0,0.2);
+	background-clip: padding-box;
+	}
+
+
+/* popup */
+
+.leaflet-popup {
+	position: absolute;
+	text-align: center;
+	margin-bottom: 20px;
+	}
+.leaflet-popup-content-wrapper {
+	padding: 1px;
+	text-align: left;
+	border-radius: 12px;
+	}
+.leaflet-popup-content {
+	margin: 13px 24px 13px 20px;
+	line-height: 1.3;
+	font-size: 13px;
+	font-size: 1.08333em;
+	min-height: 1px;
+	}
+.leaflet-popup-content p {
+	margin: 17px 0;
+	margin: 1.3em 0;
+	}
+.leaflet-popup-tip-container {
+	width: 40px;
+	height: 20px;
+	position: absolute;
+	left: 50%;
+	margin-top: -1px;
+	margin-left: -20px;
+	overflow: hidden;
+	pointer-events: none;
+	}
+.leaflet-popup-tip {
+	width: 17px;
+	height: 17px;
+	padding: 1px;
+
+	margin: -10px auto 0;
+	pointer-events: auto;
+
+	-webkit-transform: rotate(45deg);
+	   -moz-transform: rotate(45deg);
+	    -ms-transform: rotate(45deg);
+	        transform: rotate(45deg);
+	}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+	background: white;
+	color: #333;
+	box-shadow: 0 3px 14px rgba(0,0,0,0.4);
+	}
+.leaflet-container a.leaflet-popup-close-button {
+	position: absolute;
+	top: 0;
+	right: 0;
+	border: none;
+	text-align: center;
+	width: 24px;
+	height: 24px;
+	font: 16px/24px Tahoma, Verdana, sans-serif;
+	color: #757575;
+	text-decoration: none;
+	background: transparent;
+	}
+.leaflet-container a.leaflet-popup-close-button:hover,
+.leaflet-container a.leaflet-popup-close-button:focus {
+	color: #585858;
+	}
+.leaflet-popup-scrolled {
+	overflow: auto;
+	}
+
+.leaflet-oldie .leaflet-popup-content-wrapper {
+	-ms-zoom: 1;
+	}
+.leaflet-oldie .leaflet-popup-tip {
+	width: 24px;
+	margin: 0 auto;
+
+	-ms-filter: "progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678)";
+	filter: progid:DXImageTransform.Microsoft.Matrix(M11=0.70710678, M12=0.70710678, M21=-0.70710678, M22=0.70710678);
+	}
+
+.leaflet-oldie .leaflet-control-zoom,
+.leaflet-oldie .leaflet-control-layers,
+.leaflet-oldie .leaflet-popup-content-wrapper,
+.leaflet-oldie .leaflet-popup-tip {
+	border: 1px solid #999;
+	}
+
+
+/* div icon */
+
+.leaflet-div-icon {
+	background: #fff;
+	border: 1px solid #666;
+	}
+
+
+/* Tooltip */
+/* Base styles for the element that has a tooltip */
+.leaflet-tooltip {
+	position: absolute;
+	padding: 6px;
+	background-color: #fff;
+	border: 1px solid #fff;
+	border-radius: 3px;
+	color: #222;
+	white-space: nowrap;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	-ms-user-select: none;
+	user-select: none;
+	pointer-events: none;
+	box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+	}
+.leaflet-tooltip.leaflet-interactive {
+	cursor: pointer;
+	pointer-events: auto;
+	}
+.leaflet-tooltip-top:before,
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	position: absolute;
+	pointer-events: none;
+	border: 6px solid transparent;
+	background: transparent;
+	content: "";
+	}
+
+/* Directions */
+
+.leaflet-tooltip-bottom {
+	margin-top: 6px;
+}
+.leaflet-tooltip-top {
+	margin-top: -6px;
+}
+.leaflet-tooltip-bottom:before,
+.leaflet-tooltip-top:before {
+	left: 50%;
+	margin-left: -6px;
+	}
+.leaflet-tooltip-top:before {
+	bottom: 0;
+	margin-bottom: -12px;
+	border-top-color: #fff;
+	}
+.leaflet-tooltip-bottom:before {
+	top: 0;
+	margin-top: -12px;
+	margin-left: -6px;
+	border-bottom-color: #fff;
+	}
+.leaflet-tooltip-left {
+	margin-left: -6px;
+}
+.leaflet-tooltip-right {
+	margin-left: 6px;
+}
+.leaflet-tooltip-left:before,
+.leaflet-tooltip-right:before {
+	top: 50%;
+	margin-top: -6px;
+	}
+.leaflet-tooltip-left:before {
+	right: 0;
+	margin-right: -12px;
+	border-left-color: #fff;
+	}
+.leaflet-tooltip-right:before {
+	left: 0;
+	margin-left: -12px;
+	border-right-color: #fff;
+	}
+
+/* Printing */
+
+@media print {
+	/* Prevent printers from removing background-images of controls. */
+	.leaflet-control {
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+		}
+	}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* Layout: one scrolling showcase — overview → workflow → crop calendars → live soil map demo → soil knowledge → outputs → how to run. Dark-navy system. */
+:root{
+  --bg:#0A1424; --panel:#13233A; --panel2:#1A2E4A; --line:#24406A;
+  --ink:#E6EDF6; --muted:#9BB0C9; --gold:#E0A82E; --teal:#2DD4BF; --red:#F87171; --purple:#A78BFA;
+  --display:"Chakra Petch","IBM Plex Sans Thai",sans-serif;
+  --body:"IBM Plex Sans Thai","Sarabun",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.65}
+.wrap{max-width:1200px;margin:0 auto;padding:0 18px 70px}
+h1,h2,h3{font-family:var(--display);line-height:1.3;text-wrap:balance;margin:0}
+h1{font-size:2.1rem} h2{font-size:1.45rem} h3{font-size:1.05rem}
+p{margin:0}
+nav{position:sticky;top:0;z-index:1000;background:rgba(10,20,36,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1200px;margin:0 auto;padding:8px 18px;display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+nav b{font-family:var(--display);margin-right:10px;color:var(--gold)}
+nav a{color:var(--muted);text-decoration:none;font-size:.85rem;padding:4px 9px;border-radius:6px}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--panel2);outline:none}
+header{padding:36px 0 8px}
+.lead{color:var(--muted);max-width:74ch;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:20px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.stat b{display:block;font-family:var(--display);font-size:1.8rem;color:var(--teal);font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted);font-size:.84rem}
+section{margin-top:52px;display:flex;flex-direction:column;gap:14px;scroll-margin-top:60px}
+.num{font-family:var(--mono);color:var(--gold);font-size:.82rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.note{font-size:.84rem;color:var(--muted)}
+code{font-family:var(--mono);font-size:.82rem;color:var(--gold)}
+.sim{display:inline-block;font-size:.72rem;border:1px dashed var(--gold);color:var(--gold);border-radius:999px;padding:1px 10px;margin-left:6px;vertical-align:middle}
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-items:stretch}
+.flow .step{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:10px;padding:14px;position:relative}
+.flow .step:nth-child(2){border-top-color:var(--gold)}.flow .step:nth-child(3){border-top-color:var(--purple)}.flow .step:nth-child(4){border-top-color:var(--red)}
+.flow .step h3{font-size:.98rem;margin-bottom:6px}
+.flow .step ul{margin:0;padding-left:18px;font-size:.84rem;color:var(--muted)}
+@media (max-width:820px){.flow{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.flow{grid-template-columns:1fr}}
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.gallery button{all:unset;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.gallery button:focus-visible{outline:2px solid var(--teal)}
+.gallery img{width:100%;height:150px;object-fit:cover;object-position:top;display:block;background:#fff}
+.gallery span{padding:8px 12px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.gallery small{color:var(--muted);font-weight:400}
+dialog{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0;border-radius:12px;max-width:min(96vw,1400px);width:96vw}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+dialog .bar{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);gap:8px}
+dialog .body{max-height:82vh;overflow:auto;background:#fff}
+dialog img{width:100%;display:block}
+.btn{font-family:var(--body);font-size:.84rem;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 12px;cursor:pointer}
+.btn:focus-visible{outline:2px solid var(--teal)}
+.btn[aria-pressed="true"]{background:var(--gold);color:#1a1205;border-color:var(--gold);font-weight:600}
+/* demo map */
+.mapbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.mapbar select{font-family:var(--body);font-size:.9rem;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 10px;min-width:240px}
+.hb div{display:grid;grid-template-columns:110px 1fr 70px;gap:8px;align-items:center;font-size:.8rem;margin:5px 0}
+.hb i{display:block;height:10px;border-radius:5px}
+.hb em{font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--muted);text-align:right}
+#provTbl tr[data-p]{cursor:pointer}#provTbl tr[data-p]:hover td{background:var(--panel2)}
+#provTbl th{cursor:pointer;position:sticky;top:0}
+.demo{display:grid;grid-template-columns:1fr 380px;gap:12px;min-height:560px}
+@media (max-width:900px){.demo{grid-template-columns:1fr}}
+#map{height:560px;border-radius:10px;border:1px solid var(--line);background:#0d1a2e}
+.side{display:flex;flex-direction:column;gap:10px;max-height:560px;overflow:auto}
+.leg{display:flex;flex-direction:column;gap:4px}
+.leg div{display:grid;grid-template-columns:14px 1fr auto;gap:8px;align-items:center;font-size:.82rem;padding:4px 6px;border-radius:5px;cursor:pointer;background:var(--bg)}
+.leg div:hover{background:var(--panel2)}
+.leg i{width:12px;height:12px;border-radius:2px}
+.leg em{font-style:normal;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.adv h3{font-size:1.1rem}.adv .code{font-family:var(--mono);color:var(--gold);font-size:.82rem}
+.adv dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:8px 0 0;font-size:.82rem}
+.adv dt{color:var(--muted)}.adv dd{margin:0}
+.crops{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}
+.crop{border-radius:6px;padding:5px 7px;font-size:.74rem;border:1px solid var(--line);background:var(--bg)}
+.crop b{display:block;font-size:.78rem}
+.r3{border-left:4px solid var(--teal)}.r2{border-left:4px solid var(--gold)}.r1{border-left:4px solid var(--red);opacity:.7}
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:.86rem}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;background:var(--panel2)}
+td.n{font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:.8rem;text-align:right}
+.bar2{height:8px;border-radius:4px;background:var(--teal);opacity:.75}
+.problem{border-left:4px solid var(--red)}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.steps .card{position:relative;padding-top:40px}
+.steps .card::before{counter-increment:s;content:counter(s);position:absolute;top:10px;left:16px;font-family:var(--display);font-size:1.4rem;color:var(--gold)}
+pre{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-family:var(--mono);font-size:.76rem;overflow-x:auto;margin:6px 0 0;color:var(--teal);white-space:pre-wrap}
+a{color:var(--teal)}
+.src li{font-size:.85rem;margin:3px 0}
+.leaflet-container{font-family:var(--body)}
+.leaflet-tooltip{font-family:var(--body);font-size:.8rem}
+.soil-search{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.soil-search input{flex:1;min-width:200px;font-family:var(--body);font-size:.88rem;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:7px 11px}
+.soil-search input:focus{outline:2px solid var(--teal);border-color:var(--teal)}
+.idx-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px;margin-top:10px;max-height:240px;overflow:auto;padding-right:4px}
+.idx-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 10px;border-radius:6px;background:var(--bg);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-size:.83rem}
+.idx-item:hover{background:var(--panel2);border-color:var(--teal)}
+.idx-item code{color:var(--gold)}
+.dl-link{display:inline-block;margin-right:6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav aria-label="สารบัญ"><div class="in"><b>ดิน–พืช–ปุ๋ย</b>
+<a href="#flow">ภาพรวมระบบ</a><a href="#calendar">ปฏิทินพืช 9 ชนิด</a><a href="#map-demo">แผนที่ชุดดิน</a><a href="#soil">ความรู้ชุดดิน</a><a href="#outputs">ผลลัพธ์</a><a href="#run">วิธีใช้งาน</a></div></nav>
+<div class="wrap">
+
+<header>
+  <p class="num">Watanabe · พฤศจิกายน 2569</p>
+  <h1>ระบบความรู้ดิน–พืช–ปุ๋ย ตามหลักปรัชญาของเศรษฐกิจพอเพียง</h1>
+  <p class="lead">รวมผลงานทั้งหมดไว้ในหน้าเดียว: ปฏิทินเพาะปลูก ปุ๋ย และการตรวจดินของพืชเศรษฐกิจ 9 ชนิด แผนที่ชุดดิน 77 จังหวัดจากกรมพัฒนาที่ดินที่คลิกแล้วได้คำแนะนำ และคลังความรู้ชุดดินไทย</p>
+  <div class="stats">
+    <div class="stat"><b>9</b><span>พืช มีปฏิทินปุ๋ยรายพื้นที่</span></div>
+    <div class="stat"><b>77</b><span>จังหวัด แผนที่ชุดดินจริง กพด. ประมวลผลครบ</span></div>
+    <div class="stat"><b id="sRai">–</b><span>ล้านไร่ ที่มีข้อมูลชุดดิน</span></div>
+    <div class="stat"><b id="sPoly">–</b><span>รูปปิดชุดดิน (polygon)</span></div>
+    <div class="stat"><b id="sIdx">346</b><span>ชุดดิน พร้อมลิงก์บัตรชุดดิน</span></div>
+    <div class="stat"><b id="sDeep">13</b><span>ชุดดิน สรุปเชิงลึกจากบัตร</span></div>
+    
+  </div>
+</header>
+
+<section id="flow">
+  <p class="num">01</p>
+  <h2>ภาพรวมระบบ: จากข้อมูลรัฐสู่คำแนะนำในแปลง</h2>
+  <div class="flow">
+    <div class="step"><h3>แหล่งข้อมูล</h3><ul><li>แผนที่ชุดดิน 77 จังหวัด (tswc.ldd.go.th)</li><li>บัตรชุดดิน 346 ชุด (บัตรดินดี)</li><li>คำแนะนำปุ๋ย กรมการข้าว / กรมวิชาการเกษตร</li></ul></div>
+    <div class="step"><h3>ชุดเครื่องมือ</h3><ul><li><code>run_all</code> ดาวน์โหลด แตกไฟล์ รวม</li><li><code>merge_soil.py</code> ส่งออก GPKG, CSV, GeoJSON</li><li>บริการ WMS บน GeoServer (ทางเลือก)</li></ul></div>
+    <div class="step"><h3>ความรู้</h3><ul><li>ปฏิทินพืชและปุ๋ย 9 พืช</li><li>สมบัติดินและการจัดการ 13 ชุดดิน</li><li>หลัก 3 ห่วง 2 เงื่อนไข</li></ul></div>
+    <div class="step"><h3>ผู้ใช้</h3><ul><li>เกษตรกร หมอดินอาสา</li><li>เจ้าหน้าที่ กพด. และเกษตรจังหวัด</li><li>ผู้วางแผนการผลิตรายพื้นที่</li></ul></div>
+  </div>
+</section>
+
+<section id="calendar">
+  <p class="num">02</p>
+  <h2>ปฏิทินเพาะปลูก ปุ๋ย และการตรวจดิน: 9 พืช</h2>
+  <p class="note">คลิกภาพเพื่อขยาย · แต่ละภาพมี 2–3 พื้นที่ปลูก × 12 เดือน แถว “ระยะพืช · ปุ๋ย · ตรวจติดตาม” พร้อมสรุปคำแนะนำปุ๋ยและการ์ดดินรายพื้นที่</p>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<section id="map-demo">
+  <p class="num">03</p>
+  <h2>แผนที่ชุดดินจริง 77 จังหวัด: เลือกจังหวัด คลิกพื้นที่ แล้วได้คำแนะนำ</h2>
+  <p class="note">รูปปิด ชื่อชุดดิน กลุ่มชุดดิน ความอุดมสมบูรณ์ pH และเนื้อดิน มาจากแผนที่ชุดดินมาตราส่วน 1:25,000 ของกรมพัฒนาที่ดิน (ปี 2561) ที่ดาวน์โหลดและประมวลผลครบทุกจังหวัด รวมรูปปิดตามชุดดินและลดความละเอียดเส้นขอบ (~150 ม.) ให้เปิดบนเว็บได้ พื้นที่ (ไร่) คำนวณจากรูปปิดต้นฉบับแบบพื้นที่เท่า</p>
+  <div class="mapbar">
+    <label for="prov">จังหวัด</label>
+    <select id="prov"></select>
+    <button type="button" class="btn" id="baseBtn" aria-pressed="false">เปิดแผนที่พื้นหลัง (OSM)</button>
+    <span id="pstat" class="note"></span>
+  </div>
+  <div class="demo">
+    <div id="map" role="application" aria-label="แผนที่ชุดดินกรมพัฒนาที่ดิน"><p id="mapMsg" class="note" style="padding:20px">กำลังโหลด…</p></div>
+    <div class="side">
+      <div class="card"><h3 id="legT">ชุดดินในจังหวัด (เรียงตามพื้นที่)</h3><p class="note" style="margin:2px 0 8px">● = มีสรุปเชิงลึก · คลิกชื่อเพื่อดูคำแนะนำและไฮไลต์บนแผนที่</p><div class="leg" id="leg"></div></div>
+      <div class="card adv" id="adv" aria-live="polite"><p class="note">คลิกพื้นที่บนแผนที่เพื่อดูสมบัติดิน พืชที่เหมาะ และปุ๋ย</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="soil">
+  <p class="num">04</p>
+  <h2>ความรู้ชุดดินไทย</h2>
+  <div class="grid2">
+    <div class="card"><h3>ชุดดินคืออะไร</h3><p style="margin-top:6px">หน่วยจำแนกดินระดับต่ำสุด ตั้งชื่อตามสถานที่ที่พบครั้งแรก มีรหัส 1–3 ตัวอักษร (เช่น <code>Kt</code> โคราช) และรวมเป็นกลุ่มชุดดิน 62 กลุ่มสำหรับทำแผนที่ ดินที่ต่างเล็กน้อยเขียนเป็นรหัสต่อท้าย เช่น <code>Re-col</code> = ร้อยเอ็ดที่เป็นดินร่วนหยาบ</p></div>
+    <div class="card"><h3>อ่านบัตรชุดดิน</h3><p style="margin-top:6px">ภูมิสัณฐาน · วัตถุต้นกำเนิด · การระบายน้ำ · pH ดินบน/ดินล่าง · OM, CEC, BS, P, K ที่ 3 ระดับความลึก (0–25, 25–50, 50–100 ซม.) · ข้อจำกัด · ความเหมาะสม · การจัดการ</p></div>
+  </div>
+  <div class="grid3">
+    <div class="card problem"><h3>ดินเปรี้ยวจัด</h3><p class="note">รังสิต Rs · อยุธยา Ay</p><p style="margin-top:4px;font-size:.88rem">คุมระดับน้ำใต้ดิน ใช้ปูนมาร์ล ยกร่อง</p></div>
+    <div class="card problem"><h3>ดินทรายอุดมสมบูรณ์ต่ำ</h3><p class="note">โคราช · น้ำพอง · อุบล · ร้อยเอ็ด · สันทราย · ท่าแซะ</p><p style="margin-top:4px;font-size:.88rem">ปุ๋ยคอก ปุ๋ยหมัก พืชปุ๋ยสด ขุดสระ</p></div>
+    <div class="card problem"><h3>ดินตื้นบนปูนมาร์ล</h3><p class="note">ตาคลี Tk</p><p style="margin-top:4px;font-size:.88rem">P ละลายช้า เสริมจุลธาตุ พืชรากสั้น</p></div>
+    <div class="card problem"><h3>ดินเหนียวแตกระแหง</h3><p class="note">ลพบุรี Lb · บางกอก Bk</p><p style="margin-top:4px;font-size:.88rem">ไถเมื่อความชื้นเหมาะ ใส่อินทรียวัตถุ</p></div>
+    <div class="card problem"><h3>ดินแดงบะซอลต์</h3><p class="note">ท่าใหม่ Ti</p><p style="margin-top:4px;font-size:.88rem">อนุรักษ์ดินเมื่อลาด ≥ 5% ไม่เหมาะขุดสระ</p></div>
+    <div class="card"><h3>ดัชนี 346 ชุดดิน</h3><p class="note">ค้นหาชื่อชุดดินหรือรหัส (เช่น <code>Kt</code>, โคราช, บางกอก) เพื่อเปิดบัตรชุดดิน PDF ของกรมพัฒนาที่ดินด้านล่าง</p></div>
+  </div>
+  <div class="card">
+    <h3>ค้นหาบัตรชุดดินไทย (<span id="idxCount">346</span> ชุดดิน)</h3>
+    <div class="soil-search">
+      <input type="search" id="idxQ" placeholder="พิมพ์ชื่อชุดดินภาษาไทยหรือรหัส เช่น โคราช, Kt, ร้อยเอ็ด, Bk..." aria-label="ค้นหาชุดดินไทย">
+      <span id="idxStat" class="note" style="align-self:center"></span>
+    </div>
+    <div class="idx-list" id="idxList"></div>
+  </div>
+</section>
+
+<section id="outputs">
+  <p class="num">05</p>
+  <h2>ผลลัพธ์จริง: ภาพรวมดินทั้งประเทศจาก 77 จังหวัด</h2>
+  <p class="note">คำนวณจากแผนที่ชุดดินทุกจังหวัด รวมหน่วยแผนที่ทุกรหัส (ชุดดิน ชุดดินย่อย หน่วยเชิงซ้อน พื้นที่ลาดชัน และพื้นที่น้ำ)</p>
+  <div class="grid3">
+    <div class="card"><h3>ความอุดมสมบูรณ์ของดิน</h3><div id="fertBars" class="hb"></div></div>
+    <div class="card"><h3>พื้นที่ตามภาค</h3><div id="regBars" class="hb"></div></div>
+    <div class="card"><h3>กลุ่มชุดดินที่พบมาก</h3><div id="grpBars" class="hb"></div></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>ชุดดินที่ครอบคลุมพื้นที่มากที่สุด 25 อันดับ</h3><p class="note" style="margin:4px 0 8px">national_soil_series_summary.csv</p><div class="tbl" style="border:0;max-height:520px;overflow:auto"><table id="sumTbl"></table></div></div>
+    <div class="card"><h3>สรุปรายจังหวัด</h3><p class="note" style="margin:4px 0 8px">province_summary.csv · คลิกหัวตารางเพื่อเรียง · คลิกแถวเพื่อเปิดแผนที่</p><div class="tbl" style="border:0;max-height:520px;overflow:auto"><table id="provTbl"></table></div></div>
+  </div>
+  <div class="card"><h3>ไฟล์ผลลัพธ์จริงที่ได้</h3>
+    <div class="tbl" style="border:0;margin-top:8px"><table>
+      <tr><th>ไฟล์</th><th>เนื้อหา</th><th>เปิดด้วย</th></tr>
+      <tr><td><a class="dl-link" href="data/national_soil_series_summary.csv" download><code>national_soil_series_summary.csv</code></a></td><td>ทุกรหัสชุดดิน พื้นที่รวม สัดส่วน จำนวนจังหวัด กลุ่ม ความอุดมสมบูรณ์ pH เนื้อดิน</td><td>ดาวน์โหลด · Excel</td></tr>
+      <tr><td><a class="dl-link" href="data/province_x_series.csv" download><code>province_x_series.csv</code></a></td><td>จังหวัด × ชุดดิน (พื้นที่ จำนวนรูปปิด อำเภอที่พบ)</td><td>ดาวน์โหลด · Excel / Pivot</td></tr>
+      <tr><td><a class="dl-link" href="data/province_summary.csv" download><code>province_summary.csv</code></a> · <a class="dl-link" href="data/soil_group_summary.csv" download><code>soil_group_summary.csv</code></a></td><td>สรุปรายจังหวัดและรายกลุ่มชุดดิน</td><td>ดาวน์โหลด · Excel</td></tr>
+      <tr><td><code>geojson/sr_xxx.json</code> (77 ไฟล์)</td><td>แผนที่ชุดดินรายจังหวัดสำหรับเว็บ (โหลดอัตโนมัติในแผนที่ด้านบน)</td><td>เว็บนี้ / QGIS</td></tr>
+      <tr><td><a class="dl-link" href="geojson/national_fertility.json" download><code>geojson/national_fertility.json</code></a></td><td>ภาพรวมความอุดมสมบูรณ์ทั้งประเทศ</td><td>ดาวน์โหลด · QGIS</td></tr>
+    </table></div>
+  </div>
+</section>
+
+<section id="run">
+  <p class="num">06</p>
+  <h2>วิธีใช้งาน 3 ขั้น</h2>
+  <div class="steps">
+    <div class="card"><h3>ติดตั้งครั้งเดียว</h3><p class="note">Python 3 และโปรแกรมแตก .rar (Windows: 7-Zip · macOS: unar)</p><pre>pip install geopandas pyogrio</pre></div>
+    <div class="card"><h3>รันคำสั่งเดียว</h3><p class="note">ดาวน์โหลด → แตกไฟล์ → รวม → สร้างแผนที่ (รันซ้ำได้ ไฟล์เดิมจะถูกข้าม)</p><pre>powershell -ExecutionPolicy Bypass -File run_all.ps1
+bash run_all.sh            # macOS / Linux
+bash run_all.sh nma cti    # เฉพาะบางจังหวัด</pre></div>
+    <div class="card"><h3>เปิดดูผล</h3><p class="note">เปิด <code>ldd-soil-crop-viewer.html</code> → แท็บ ③ จังหวัด → เลือกไฟล์ใน <code>output/geojson/</code> แล้วคลิกพื้นที่เพื่อดูคำแนะนำ</p></div>
+  </div>
+  <div class="card"><h3>ข้อควรทราบ</h3><ul style="margin:6px 0 0;padding-left:18px;font-size:.88rem">
+    <li>ระดับความเหมาะสมของพืชต่อชุดดินเป็น <b>ค่าตัวอย่าง ไม่ใช่ค่าทางการ</b> ต้องแทนด้วยข้อมูลของกรมพัฒนาที่ดินก่อนใช้งานจริง</li>
+    <li>อัตราปุ๋ยอ้างอิงคำแนะนำของกรมการข้าวและกรมวิชาการเกษตร ควรปรับตามผลวิเคราะห์ดินของแปลง</li>
+    <li>ข้อมูลแผนที่ชุดดินเป็นของกรมพัฒนาที่ดิน (CC BY-NC-ND) ตรวจเงื่อนไขก่อนเผยแพร่ต่อ</li></ul></div>
+</section>
+
+<section>
+  <h2>แหล่งข้อมูล</h2>
+  <ul class="src">
+    <li><a target="_blank" rel="noopener" href="https://tswc.ldd.go.th/DownloadGIS/Index_Soil.html">กรมพัฒนาที่ดิน – ข้อมูลชุดดินรายจังหวัด</a></li>
+    <li><a target="_blank" rel="noopener" href="https://iddindee.ldd.go.th/SoilSeries/home.html">บัตรดินดี (ID Din Dee) – บัตรชุดดิน</a></li>
+    <li><a target="_blank" rel="noopener" href="https://lddcatalog.ldd.go.th/en/dataset/2b8def98-1232-45cc-8cdc-0667d0e8c737">LDD Catalog – ข้อมูลชุดดิน 1:25,000</a></li>
+    <li><a target="_blank" rel="noopener" href="https://doa.go.th/oard5/wp-content/uploads/2024/03/rollup-swcorn.pdf">กรมวิชาการเกษตร – ปุ๋ยข้าวโพดตามค่าวิเคราะห์ดิน</a> · <a target="_blank" rel="noopener" href="https://newwebs2.ricethailand.go.th/webmain/rkb3/ne.pdf">กรมการข้าว – เทคโนโลยีการผลิตข้าว</a></li>
+  </ul>
+</section>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgT"><div class="bar"><b id="dlgT"></b><button class="btn" id="dlgX">ปิด</button></div><div class="body"><img id="dlgImg" alt=""></div></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous"></script>
+<script>if(!window.L){document.write('<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"><\/script>');}</script>
+<script>
+const POSTERS=[["rice","ข้าว","อีสาน · ภาคกลาง"],["corn","ข้าวโพด","เหนือ · กลางตอนบน · หลังนา"],["durian","ทุเรียน","ตะวันออก · ใต้"],["palm","ปาล์มน้ำมัน","ใต้ · ต้นเล็ก · เขตใหม่"],["sugarcane","อ้อย","อีสาน · กลาง · อ้อยตอ"],["coconut","มะพร้าว","ใต้ตอนบน · ยกร่อง · ต้นเล็ก"],["rubber","ยางพารา","ใต้ · อีสาน · ก่อนเปิดกรีด"],["cassava","มันสำปะหลัง","ต้นฝน · ปลายฝน · กลาง/ตะวันออก"],["longan","ลำไย","ในฤดู · นอกฤดู · ต้นเล็ก"]];
+const SOIL=[{"code": "Bk", "th": "บางกอก", "en": "Bangkok", "group": "3", "region": "ที่ราบลุ่มภาคกลางตอนล่าง", "landform": "ที่ราบน้ำทะเลเคยขึ้นถึง", "texture": "ดินลึกมาก หน้าดินเป็นดินเหนียวหรือดินเหนียวปนทรายแป้งสีดำ ดินล่างเป็นดินเหนียวสีเทาเข้ม ลึก 1.0–1.5 ม. พบรอยไถลและดินเลนปนเปลือกหอย", "drain": "เลว", "ph": "บน 6.0–6.5 · ล่าง 7.0–8.0", "fert": "ปานกลาง", "problems": "อาจมีน้ำท่วมขังในฤดูฝน", "manage": "ใส่ปุ๋ยอินทรีย์และปุ๋ยเคมีเพื่อปรับปรุงสมบัติทางกายภาพของดิน · ใส่ปุ๋ยเพื่อเพิ่มธาตุอาหารพืช", "suit": "ทำนา", "test": "EC น้ำ, pH คันร่อง", "pdf": "https://iddindee.ldd.go.th/SoilSeries/B/8_Series_(Bk).pdf", "rate": {"rice": 3, "corn": 1, "cassava": 1, "cane": 1, "rubber": 1, "palm": 1, "durian": 2, "longan": 1, "coconut": 3}}, {"code": "Ay", "th": "อยุธยา", "en": "Ayutthaya", "group": "2", "region": "ที่ราบที่เคยถูกน้ำทะเลท่วมถึง", "landform": "ที่ราบที่เคยถูกน้ำทะเลท่วมถึง", "texture": "ดินลึกมาก ดินบนเป็นดินเหนียวสีเทาเข้ม ดินล่างเป็นดินเหนียวสีเทา มีจุดประสีแดง พบจุดประสีเหลืองฟางข้าวที่ 100–150 ซม. มีผลึกยิปซัมและรอยไถล ส่วนที่มีกำมะถันสูงเป็นกรดจัดมาก", "drain": "เลว", "ph": "บน 5.0–6.0 · ล่าง ~5.5 · ชั้นกำมะถันสูง 4.5–5.0", "fert": "ปานกลาง", "problems": "ดินเป็นกรดจัด พืชดูดใช้ธาตุอาหารได้ไม่เต็มที่ โดยเฉพาะฟอสฟอรัส", "manage": "ใช้วัสดุปูน เช่น ปูนมาร์ล ลดความเป็นกรดของดิน", "suit": "", "test": "pH, OM, P, K", "pdf": "https://iddindee.ldd.go.th/SoilSeries/O/4_Series_(Ay).pdf", "rate": {"rice": 2, "corn": 1, "cassava": 1, "cane": 1, "rubber": 1, "palm": 1, "durian": 1, "longan": 1, "coconut": 2}}, {"code": "Rs", "th": "รังสิต", "en": "Rangsit", "group": "11", "region": "ภาคกลาง ที่ราบลุ่ม", "landform": "ที่ราบน้ำทะเลเคยขึ้นถึง", "texture": "ดินลึก หน้าดินเป็นดินเหนียวสีดำหรือเทาเข้ม กรดรุนแรงมาก แตกระแหงในฤดูแล้ง ดินล่างมีจุดประสีแดงและจุดสารจาโรไซต์ที่ 50–100 ซม. ลึกกว่า 100 ซม. เป็นดินเลน", "drain": "เลว", "ph": "บน 4.0–5.0 · ล่าง 4.0–5.0", "fert": "ปานกลาง", "problems": "ดินเปรี้ยวจัด ธาตุอาหารถูกตรึงและมีสารพิษต่อพืช", "manage": "ควบคุมระดับน้ำใต้ดินเพื่อป้องกันการเกิดออกซิเดชันของไพไรต์ · ยกร่องปลูกพืช · ใช้วัสดุปูนร่วมกับปุ๋ยเคมีและปุ๋ยอินทรีย์ · เลือกพันธุ์พืชที่เหมาะกับสภาพดิน", "suit": "", "test": "pH ทุกฤดู", "pdf": "https://iddindee.ldd.go.th/SoilSeries/R/7_Series_(Rs).pdf", "rate": {"rice": 2, "corn": 1, "cassava": 1, "cane": 1, "rubber": 1, "palm": 1, "durian": 1, "longan": 1, "coconut": 2}}, {"code": "Hd", "th": "หางดง", "en": "Hang Dong", "group": "5", "region": "ภาคเหนือ ที่ลุ่ม", "landform": "ที่ราบตะกอนน้ำพา", "texture": "ดินเหนียวลึกมาก หน้าดินเป็นดินร่วนปนดินเหนียวสีเทาถึงเทาเข้ม ดินล่างเป็นดินร่วนปนดินเหนียวหรือดินเหนียวสีเทา มีจุดประตลอดหน้าตัด", "drain": "เลว", "ph": "บน 5.5–6.5 · ล่าง 6.5–8.0", "fert": "ปานกลาง", "problems": "ไม่มีข้อจำกัดเด่น", "manage": "เพิ่มอินทรียวัตถุ · ยกร่องและปรับดินให้ร่วนซุยก่อนปลูกพืชไร่หรือผัก", "suit": "ทำนา · พืชไร่/ผักนอกฤดูนาในเขตชลประทาน (ต้องยกร่อง)", "test": "pH, OM", "pdf": "https://iddindee.ldd.go.th/SoilSeries/H/18_Series_(Hd).pdf", "rate": {"rice": 3, "corn": 1, "cassava": 1, "cane": 1, "rubber": 1, "palm": 1, "durian": 1, "longan": 1, "coconut": 1}}, {"code": "Re", "th": "ร้อยเอ็ด", "en": "Roi Et", "group": "17", "region": "อีสาน ที่ลุ่มนาข้าว", "landform": "พื้นที่เกือบราบหรือที่ราบ", "texture": "ดินลึกมาก หน้าดินเป็นดินร่วนปนทรายหรือทรายปนดินร่วน ดินล่างเป็นดินร่วนเหนียวปนทราย สีเทาปนน้ำตาลอ่อน มีจุดประตลอดหน้าตัด", "drain": "ค่อนข้างเลวถึงเลว", "ph": "บน 5.0–6.5 · ล่าง 4.5–6.5", "fert": "ค่อนข้างต่ำ", "problems": "เนื้อดินค่อนข้างเป็นทราย ความอุดมสมบูรณ์ค่อนข้างต่ำ เสี่ยงขาดน้ำ", "manage": "ทำนาควรมีชลประทานเสริม · ปรับปรุงสมบัติทางกายภาพและเพิ่มความอุดมสมบูรณ์ · พืชอาศัยน้ำฝนให้เลือกช่วงปลูกที่ลดความเสี่ยงขาดน้ำ", "suit": "", "test": "pH, OM, EC มี.ค.–เม.ย.", "pdf": "https://iddindee.ldd.go.th/SoilSeries/R/2_Series_(Re).pdf", "rate": {"rice": 3, "corn": 1, "cassava": 1, "cane": 1, "rubber": 1, "palm": 1, "durian": 1, "longan": 1, "coconut": 1}}, {"code": "Sai", "th": "สันทราย", "en": "San Sai", "group": "22", "region": "ภาคเหนือ ตะพักลำน้ำ", "landform": "ตะพักลำน้ำ", "texture": "ดินลึกมาก ดินบนเป็นดินร่วนปนทราย ดินล่างเป็นดินร่วนปนทรายถึงดินร่วนเหนียวปนทรายสีเทา บางบริเวณพบศิลาแลงอ่อน", "drain": "ค่อนข้างเลว", "ph": "บน 5.0–7.0 · ล่าง 6.0–8.0", "fert": "ต่ำ", "problems": "ความอุดมสมบูรณ์ต่ำ ใต้ชั้นไถพรวนแน่นทึบ รากชอนไชยาก", "manage": "ไถพรวนให้ลึกและเพิ่มอินทรียวัตถุ · ใช้ปุ๋ยอินทรีย์ร่วมกับปุ๋ยเคมี · นอกฤดูนาในเขตชลประทาน ยกร่องปลูกพืชไร่/ผัก", "suit": "", "test": "pH, OM, K หลังเก็บเกี่ยว", "pdf": "https://iddindee.ldd.go.th/SoilSeries/S_2/18_Series_(Sai).pdf", "rate": {"rice": 2, "corn": 2, "cassava": 2, "cane": 1, "rubber": 1, "palm": 1, "durian": 1, "longan": 3, "coconut": 1}}, {"code": "Ub", "th": "อุบล", "en": "Ubon", "group": "24", "region": "อีสาน ที่ราบขั้นบันได", "landform": "พื้นที่ค่อนข้างราบ (peneplain)", "texture": "ดินลึกมาก หน้าดินเป็นทรายปนดินร่วน ดินล่างตอนบนเป็นทรายปนดินร่วน ลึก 100–200 ซม. เป็นดินร่วนปนทราย", "drain": "ค่อนข้างเลวถึงดีปานกลาง", "ph": "บน 5.5–6.5 · ล่าง 5.5–7.0", "fert": "ต่ำ", "problems": "ความอุดมสมบูรณ์ต่ำ สมบัติทางกายภาพไม่ดี แห้งจัดในฤดูแล้ง", "manage": "ใส่ปุ๋ยคอกและปุ๋ยหมักปริมาณมาก · จัดหาแหล่งน้ำให้เพียงพอ", "suit": "", "test": "OM, K ทุกปี", "pdf": "https://iddindee.ldd.go.th/SoilSeries/O/10_Series_(Ub).pdf", "rate": {"rice": 2, "corn": 1, "cassava": 2, "cane": 2, "rubber": 1, "palm": 1, "durian": 1, "longan": 1, "coconut": 1}}, {"code": "Ti", "th": "ท่าใหม่", "en": "Tha Mai", "group": "27", "region": "ภาคตะวันออก (จันทบุรี)", "landform": "พื้นที่เหลือค้างจากการกัดกร่อนของหินบะซอลต์", "texture": "ดินลึกมากและร่วนซุย ดินบนเป็นดินร่วนปนดินเหนียวถึงดินเหนียวสีน้ำตาลปนแดง ดินล่างเป็นดินเหนียวสีน้ำตาลปนแดงที่เป็นกรดจัดมาก", "drain": "ดี", "ph": "บน 6.0–7.0 · ล่าง 4.5–5.5", "fert": "ต่ำ", "problems": "ความอุดมสมบูรณ์ต่ำ", "manage": "ปุ๋ยหมัก/ปุ๋ยคอก 1.5–2 ตัน/ไร่ ร่วมกับพืชปุ๋ยสด · ลาดเท ≥ 5% ทำคันดิน ขั้นบันได หรือแถวหญ้าแฝก · ไม้ผล: หลุม ≥ 50×50×50 ซม. หินฟอสเฟต 200–300 ก. + ปุ๋ยคอก 2–5 กก./หลุม · ไม่เหมาะขุดสระน้ำในไร่นา เพราะดินซึมน้ำเร็ว", "suit": "เพาะปลูกได้ พื้นที่ลาดชันต้องป้องกันการสูญเสียหน้าดิน", "test": "ดิน 0–15/15–30 ซม. หลังเก็บเกี่ยว · ใบ ต.ค.", "pdf": "https://iddindee.ldd.go.th/SoilSeries/T_2/9_Series_(Ti).pdf", "rate": {"rice": 1, "corn": 1, "cassava": 1, "cane": 1, "rubber": 2, "palm": 2, "durian": 3, "longan": 2, "coconut": 2}}, {"code": "Lb", "th": "ลพบุรี", "en": "Lopburi", "group": "28", "region": "ภาคกลาง", "landform": "ตะพักลำน้ำ", "texture": "ดินเหนียวจัดลึก หน้าดินสีดำหรือเทาเข้ม ชั้นปูนมาร์ลที่ 80 ซม. ลงไป ฤดูแล้งแตกระแหงกว้าง > 1 ซม. มีรอยไถลและก้อนปูน", "drain": "ดีถึงดีปานกลาง", "ph": "บน 6.5–8.0 · ล่าง 8.0–9.0", "fert": "สูง", "problems": "ดินเหนียวจัด แข็งมากเมื่อแห้ง แฉะเมื่อเปียก เขตกรรมยาก", "manage": "ไถพรวนขณะดินมีความชื้นเหมาะสม · ใช้ปุ๋ยอินทรีย์ร่วมกับปุ๋ยเคมี", "suit": "พืชไร่หลายชนิด", "test": "pH, Zn", "pdf": "https://iddindee.ldd.go.th/SoilSeries/L/3_Series_(Lb).pdf", "rate": {"rice": 2, "corn": 3, "cassava": 2, "cane": 3, "rubber": 1, "palm": 1, "durian": 1, "longan": 1, "coconut": 1}}, {"code": "Tk", "th": "ตาคลี", "en": "Takli", "group": "52", "region": "ภาคกลางตอนบน", "landform": "ตะพักลำน้ำ", "texture": "ดินตื้นถึงชั้นปูนมาร์ลภายใน 50 ซม. ดินบนเป็นดินร่วนปนดินเหนียวสีดำถึงน้ำตาลเข้มมาก ดินล่างมีเม็ดปูนและผงปูน", "drain": "ดี", "ph": "บน 7.0–8.0 · ล่าง 7.0–8.5", "fert": "สูงในชั้นบน ปานกลางถึงต่ำในชั้นล่าง", "problems": "ดินตื้นถึงชั้นปูนมาร์ล ขาดสมดุลธาตุอาหาร โดยเฉพาะ P และจุลธาตุ", "manage": "คลุกเคล้าดินด้วยอินทรียวัตถุ · ใช้ปุ๋ยฟอสฟอรัสชนิดละลายช้า · ให้จุลธาตุเมื่อพืชแสดงอาการขาด", "suit": "พืชไร่และพืชผักที่มีระบบรากสั้น", "test": "pH, Zn, P ก่อนปลูก", "pdf": "https://iddindee.ldd.go.th/SoilSeries/T_1/8_Series_(Tk).pdf", "rate": {"rice": 1, "corn": 3, "cassava": 2, "cane": 3, "rubber": 1, "palm": 1, "durian": 1, "longan": 1, "coconut": 1}}, {"code": "Te", "th": "ท่าแซะ", "en": "Tha Sae", "group": "34", "region": "ภาคใต้ ที่ดอน", "landform": "ตะพักลำน้ำ", "texture": "ดินลึกมาก ดินบนเป็นดินร่วนปนทรายสีน้ำตาล ดินล่างเป็นดินร่วนปนทรายถึงดินร่วนเหนียวปนทรายสีน้ำตาลถึงเหลืองปนน้ำตาล", "drain": "ดี", "ph": "บน 4.5–5.5", "fert": "ต่ำ", "problems": "ความอุดมสมบูรณ์ต่ำ เนื้อดินปนทราย", "manage": "ใช้ปุ๋ยเคมีเพิ่มความอุดมสมบูรณ์ · ฝนทิ้งช่วงนานควรมีชลประทานเสริม", "suit": "ยางพาราและสวนผลไม้", "test": "ดินทุก 2–3 ปี · ใบปีละครั้ง", "pdf": "https://iddindee.ldd.go.th/SoilSeries/T_2/8_Series_(Te).pdf", "rate": {"rice": 1, "corn": 1, "cassava": 1, "cane": 1, "rubber": 3, "palm": 3, "durian": 2, "longan": 1, "coconut": 2}}, {"code": "Kt", "th": "โคราช", "en": "Korat", "group": "35", "region": "อีสาน ที่ดอน", "landform": "พื้นที่เกือบราบ", "texture": "ดินลึก ดินบนเป็นทรายปนดินร่วนหรือดินร่วนปนทรายสีน้ำตาลเข้ม ดินล่างเป็นดินร่วนเหนียวปนทราย อาจพบก้อนเหล็กสะสม", "drain": "ดีปานกลาง", "ph": "บน 5.5–6.5 · ล่าง 4.5–5.0", "fert": "ต่ำ", "problems": "ค่อนข้างเป็นทราย ความอุดมสมบูรณ์ต่ำ เสี่ยงขาดน้ำและชะล้างพังทลาย", "manage": "ปรับปรุงความอุดมสมบูรณ์ · ป้องกันการขาดน้ำและการชะล้าง · เลือกช่วงปลูกที่เหมาะสม · ไถพรวนน้อย ปลูกพืชแซม · ขุดสระเก็บน้ำ", "suit": "เหมาะสมปานกลางสำหรับพืชไร่", "test": "pH, OM, P, K ทุกปีก่อนปลูก", "pdf": "https://iddindee.ldd.go.th/SoilSeries/K_3/6_Series_(Kt).pdf", "rate": {"rice": 1, "corn": 2, "cassava": 3, "cane": 3, "rubber": 2, "palm": 1, "durian": 1, "longan": 1, "coconut": 1}}, {"code": "Ng", "th": "น้ำพอง", "en": "Nam Phong", "group": "44", "region": "อีสาน ที่ดอน", "landform": "พื้นที่เกือบราบ (peneplain)", "texture": "ดินลึก หน้าดินเป็นทรายปนดินร่วนหรือทราย ดินล่างเป็นทรายปนดินร่วนสีซีดมาก ชั้นสะสมดินเหนียวที่ 100–150 ซม.", "drain": "ดีถึงค่อนข้างมากเกินไป", "ph": "บน 5.0–6.0 · ล่าง 5.0–6.5", "fert": "ต่ำ", "problems": "ดินทรายจัด ความอุดมสมบูรณ์ต่ำ ขาดน้ำชัดเจนช่วงฝนแล้ง เสี่ยงชะล้าง", "manage": "ปรับปรุงบำรุงดิน · เลือกพืชทนแล้งที่เหมาะกับดินทราย · ป้องกันการชะล้างหน้าดิน", "suit": "ไม่ค่อยเหมาะกับพืชเศรษฐกิจ · เหมาะทำทุ่งหญ้าเลี้ยงสัตว์หรือไม้โตเร็วทนแล้ง", "test": "OM, K, ความชื้นดิน", "pdf": "https://iddindee.ldd.go.th/SoilSeries/N/19_Series_(Ng).pdf", "rate": {"rice": 1, "corn": 1, "cassava": 2, "cane": 2, "rubber": 1, "palm": 1, "durian": 1, "longan": 1, "coconut": 1}}], FERT={"rice": "16-20-0 (ดินเหนียว) / 16-16-8 (ดินทราย) 25–30 กก./ไร่ + 46-0-0 5–10 กก./ไร่ ตามแผ่นเทียบสีใบ", "corn": "N 15–30 · P₂O₅ 6–10 · K₂O 10–20 กก./ไร่ ตามค่า OM/P/K · รองพื้นครบ + ยูเรีย 25–30 วัน", "cassava": "16-8-16 กก. N-P₂O₅-K₂O/ไร่ หรือตามค่าดิน · ใส่ 1–2 เดือนหลังปลูก", "cane": "P เต็มอัตรา + N,K ⅓ ตอนปลูก · N,K ที่เหลือ 3–4 เดือน (ดินทรายแบ่ง 3 ครั้ง)", "rubber": "ปีละ 2 ครั้ง ต้นฝน/ปลายฝน · ก่อนเปิดกรีด 20-8-20 หรือ 20-10-12 · เปิดกรีด N,K สูง", "palm": "21-0-0 + 18-46-0 + 0-0-60 ตามอายุ · ต้นใหญ่ปรับตามวิเคราะห์ใบทางที่ 17", "durian": "15-15-15 หลังเก็บ → 8-24-24 ก่อนดอก → 13-13-21 ระยะผล (~2 กก./ต้น/ครั้ง)", "longan": "15-15-15 + ปุ๋ยคอกหลังเก็บ → 8-24-24 → 13-13-21 · ต้นเล็ก 100–150 ก./ต้น/ครั้ง", "coconut": "13-13-21 + MgSO₄ แบ่ง 2 ครั้ง/ปี · เกลือแกงตามอายุ (≥5 ปี 1.5 กก./ต้น/ปี)"}, CROPS={"rice": "ข้าว", "corn": "ข้าวโพด", "cassava": "มันสำปะหลัง", "cane": "อ้อย", "rubber": "ยางพารา", "palm": "ปาล์มน้ำมัน", "durian": "ทุเรียน", "longan": "ลำไย", "coconut": "มะพร้าว"}, IDX=[["Ksb", "เกษตรสมบูรณ์", "https://iddindee.ldd.go.th/SoilSeries/K_1/1_Series_(Ksb).pdf"], ["Kl", "แกลง", "https://iddindee.ldd.go.th/SoilSeries/K_1/5_Series_(Kl).pdf"], ["Kbi", "กระบี่", "https://iddindee.ldd.go.th/SoilSeries/K_1/9_Series_(Kbi).pdf"], ["Kd", "กาบแดง", "https://iddindee.ldd.go.th/SoilSeries/K_1/13_Series_(Kd).pdf"], ["Koy", "เกาะใหญ่", "https://iddindee.ldd.go.th/SoilSeries/K_1/2_Series(Koy).pdf"], ["Kr", "โกรกพระ", "https://iddindee.ldd.go.th/SoilSeries/K_1/6_Series_(Kr).pdf"], ["Kld", "กลางดง", "https://iddindee.ldd.go.th/SoilSeries/K_1/10_Series_(Kld).pdf"], ["Kp", "กำแพงเพชร", "https://iddindee.ldd.go.th/SoilSeries/K_1/14_Series_(Kp).pdf"], ["Kkn", "เกาะขนุน", "https://iddindee.ldd.go.th/SoilSeries/K_1/3_Series_(Kkn).pdf"], ["Ksp", "โกสัมพี", "https://iddindee.ldd.go.th/SoilSeries/K_1/7_Series_(Ksp).pdf"], ["Kat", "กันตัง", "https://iddindee.ldd.go.th/SoilSeries/K_1/11_Series_(Kat).pdf"], ["Ks", "กำแพงแสน", "https://iddindee.ldd.go.th/SoilSeries/K_1/15_Series_(Ks).pdf"], ["Kak", "แก่งคอย", "https://iddindee.ldd.go.th/SoilSeries/K_1/4_Series_(Kak).pdf"], ["Kb", "กบินทร์บุรี", "https://iddindee.ldd.go.th/SoilSeries/K_1/8_Series_(Kb).pdf"], ["Ka", "กันทรวิชัย", "https://iddindee.ldd.go.th/SoilSeries/K_1/12_Series_(Ka).pdf"], ["Ki", "กุลาร้องไห้", "https://iddindee.ldd.go.th/SoilSeries/K_1/16_Series_(Ki).pdf"], ["Kmr", "เขมราฐ", "https://iddindee.ldd.go.th/SoilSeries/K_2/1_Series_(Kmr).pdf"], ["Kkt", "เขาขาด", "https://iddindee.ldd.go.th/SoilSeries/K_2/2_Series_(Kkt).pdf"], ["Kpg", "เขาพลอง", "https://iddindee.ldd.go.th/SoilSeries/K_2/3_Series_(Kpg).pdf"], ["Kyo", "เขาย้อย", "https://iddindee.ldd.go.th/SoilSeries/K_2/4_Series_(Kyo).pdf"], ["Khl", "เขาหลวง", "https://iddindee.ldd.go.th/SoilSeries/K_2/5_Series_(Khl).pdf"], ["Khu", "ขาณุ", "https://iddindee.ldd.go.th/SoilSeries/K_2/6_Series_(Khu).pdf"], ["Kts", "ขามทะเลสอ", "https://iddindee.ldd.go.th/SoilSeries/K_2/7_Series_(Kts).pdf"], ["Ko", "โคกเคียน", "https://iddindee.ldd.go.th/SoilSeries/K_3/1_Series_(Ko).pdf"], ["Kk", "โคกกระเทียม", "https://iddindee.ldd.go.th/SoilSeries/K_3/2_Series_(Kk).pdf"], ["Koi", "โคกกลอย", "https://iddindee.ldd.go.th/SoilSeries/K_3/3_Series_(Koi).pdf"], ["Kok", "โคกปรือ", "https://iddindee.ldd.go.th/SoilSeries/K_3/4_Series_(Kok).pdf"], ["Ksr", "โคกสำโรง", "https://iddindee.ldd.go.th/SoilSeries/K_3/5_Series_(Ksr).pdf"], ["Kt", "โคราช", "https://iddindee.ldd.go.th/SoilSeries/K_3/6_Series_(Kt).pdf"], ["Kng", "คง", "https://iddindee.ldd.go.th/SoilSeries/K_3/7_Series_(Kng).pdf"], ["Kbr", "ครบุรี", "https://iddindee.ldd.go.th/SoilSeries/K_3/8_Series_(Kbr).pdf"], ["Klt", "คลองเต็ง", "https://iddindee.ldd.go.th/SoilSeries/K_3/9_Series_(Klt).pdf"], ["Khk", "คลองขลุง", "https://iddindee.ldd.go.th/SoilSeries/K_3/10_Series_(Khk).pdf"], ["Kut", "คลองขุด", "https://iddindee.ldd.go.th/SoilSeries/K_3/11_Series_(Kut).pdf"], ["Kc", "คลองซาก", "https://iddindee.ldd.go.th/SoilSeries/K_3/12_Series_(Kc).pdf"], ["Km", "คลองท่อม", "https://iddindee.ldd.go.th/SoilSeries/K_3/13_Series_(Km).pdf"], ["Knk", "คลองนกกระทุง", "https://iddindee.ldd.go.th/SoilSeries/K_3/14_Series_(Knk).pdf"], ["Kkl", "ควนกาหลง", "https://iddindee.ldd.go.th/SoilSeries/K_3/15_Series_(Kkl).pdf"], ["Kh", "คอหงษ์", "https://iddindee.ldd.go.th/SoilSeries/K_3/16_Series_(Kh).pdf"], ["Kg", "คำบง", "https://iddindee.ldd.go.th/SoilSeries/K_3/17_Series_(Kg).pdf"], ["No", "งาว", "https://iddindee.ldd.go.th/SoilSeries/Ng/1_Series_(No).pdf"], ["Cbg", "จอมบึง", "https://iddindee.ldd.go.th/SoilSeries/Ch_1/1_Series_(Cbg).pdf"], ["Cpr", "จอมพระ", "https://iddindee.ldd.go.th/SoilSeries/Ch_1/2_Series_(Cpr).pdf"], ["Ckr", "จักราช", "https://iddindee.ldd.go.th/SoilSeries/Ch_1/3_Series_(Ckr).pdf"], ["Ct", "จัตุรัส", "https://iddindee.ldd.go.th/SoilSeries/Ch_1/4_Series_(Ct).pdf"], ["Cu", "จันทึก", "https://iddindee.ldd.go.th/SoilSeries/Ch_1/5_Series_(Cu).pdf"], ["Cl", "เฉลียงลับ", "https://iddindee.ldd.go.th/SoilSeries/Ch_2/1_Series_(Cl).pdf"], ["Chl", "ฉลอง", "https://iddindee.ldd.go.th/SoilSeries/Ch_2/2_Series_(Chl).pdf"], ["Cc", "ฉะเชิงเทรา", "https://iddindee.ldd.go.th/SoilSeries/Ch_2/3_Series_(Cc).pdf"], ["Ce", "เชียงแสน", "https://iddindee.ldd.go.th/SoilSeries/Ch_3/1_Series_(Ce).pdf"], ["Cm", "เชียงใหม่", "https://iddindee.ldd.go.th/SoilSeries/Ch_3/2_Series_(Cm).pdf"], ["Cg", "เชียงของ", "https://iddindee.ldd.go.th/SoilSeries/Ch_3/3_Series_(Cg).pdf"], ["Ch", "เชียงคาน", "https://iddindee.ldd.go.th/SoilSeries/Ch_3/4_Series_(Ch).pdf"], ["Cr", "เชียงราย", "https://iddindee.ldd.go.th/SoilSeries/Ch_3/5_Series_(Cr).pdf"], ["Cyi", "เชียรใหญ่", "https://iddindee.ldd.go.th/SoilSeries/Ch_3/6_Series_(Cyi).pdf"], ["Ci", "โชคชัย", "https://iddindee.ldd.go.th/SoilSeries/Ch_3/7_Series_(Ci).pdf"], ["Cya", "ไชยา", "https://iddindee.ldd.go.th/SoilSeries/Ch_3/8_Series_(Cya).pdf"], ["Cdn", "ชนแดน", "https://iddindee.ldd.go.th/SoilSeries/Ch_3/9_Series_(Cdn).pdf"], ["Cb", "ชลบุรี", "https://iddindee.ldd.go.th/SoilSeries/Ch_3/10_Series_(Cb).pdf"], ["Ck", "ช่องแค", "https://iddindee.ldd.go.th/SoilSeries/Ch_3/11_Series_(Ck).pdf"], ["Ca", "ชะอำ", "https://iddindee.ldd.go.th/SoilSeries/Ch_3/12_Series_(Ca).pdf"], ["Cn", "ชัยนาท", "https://iddindee.ldd.go.th/SoilSeries/Ch_3/13_Series_(Cn).pdf"], ["Cd", "ชัยบาดาล", "https://iddindee.ldd.go.th/SoilSeries/Ch_3/14_Series_(Cd).pdf"], ["Cy", "ชัยภูมิ", "https://iddindee.ldd.go.th/SoilSeries/Ch_3/15_Series_(Cy).pdf"], ["Cni", "ชำนิ", "https://iddindee.ldd.go.th/SoilSeries/Ch_3/16_Series_(Cni).pdf"], ["Cpa", "ชุมแพ", "https://iddindee.ldd.go.th/SoilSeries/Ch_3/17_Series_(Cpa).pdf"], ["Cs", "ชุมแสง", "https://iddindee.ldd.go.th/SoilSeries/Ch_3/18_Series_(Cs).pdf"], ["Cp", "ชุมพร", "https://iddindee.ldd.go.th/SoilSeries/Ch_3/19_Series_(Cp).pdf"], ["Chp", "ชุมพลบุรี", "https://iddindee.ldd.go.th/SoilSeries/Ch_3/20_Series_(Chp).pdf"], ["Cpg", "ชุมพวง", "https://iddindee.ldd.go.th/SoilSeries/Ch_3/21_Series_(Cpg).pdf"], ["Db", "เดิมบาง", "https://iddindee.ldd.go.th/SoilSeries/D/1_Series_(Db).pdf"], ["Dt", "ดงตะเคียน", "https://iddindee.ldd.go.th/SoilSeries/D/2_Series_(Dt).pdf"], ["Don", "ดงยางเอน", "https://iddindee.ldd.go.th/SoilSeries/D/3_Series_(Don).pdf"], ["Dl", "ดงลาน", "https://iddindee.ldd.go.th/SoilSeries/D/4_Series_(Dl).pdf"], ["Dc", "ดอนเจดีย์", "https://iddindee.ldd.go.th/SoilSeries/D/5_Series_(Dc).pdf"], ["Dm", "ดอนเมือง", "https://iddindee.ldd.go.th/SoilSeries/D/6_Series_(Dm).pdf"], ["Dr", "ดอนไร่", "https://iddindee.ldd.go.th/SoilSeries/D/7_Series_(Dr).pdf"], ["Dp", "ดอยปุย", "https://iddindee.ldd.go.th/SoilSeries/D/8_Series_(Dp).pdf"], ["Ds", "ด่านซ้าย", "https://iddindee.ldd.go.th/SoilSeries/D/9_Series_(Ds).pdf"], ["Dn", "ดำเนินสะดวก", "https://iddindee.ldd.go.th/SoilSeries/D/10_Series_(Dn).pdf"], ["Ts", "ต้นไทร", "https://iddindee.ldd.go.th/SoilSeries/T_1/1_Series_(Ts).pdf"], ["Tng", "ตรัง", "https://iddindee.ldd.go.th/SoilSeries/T_1/2_Series_(Tng).pdf"], ["Td", "ตราด", "https://iddindee.ldd.go.th/SoilSeries/T_1/3_Series_(Td).pdf"], ["Tkt", "ตะกั่วทุ่ง", "https://iddindee.ldd.go.th/SoilSeries/T_1/4_Series_(Tkt).pdf"], ["Tph", "ตะพานหิน", "https://iddindee.ldd.go.th/SoilSeries/T_1/5_Series_(Tph).pdf"], ["Ta", "ตากใบ", "https://iddindee.ldd.go.th/SoilSeries/T_1/6_Series_(Ta).pdf"], ["Tkn", "ตาขุน", "https://iddindee.ldd.go.th/SoilSeries/T_1/7_Series_(Tkn).pdf"], ["Tk", "ตาคลี", "https://iddindee.ldd.go.th/SoilSeries/T_1/8_Series_(Tk).pdf"], ["Tpy", "ตาพระยา", "https://iddindee.ldd.go.th/SoilSeries/T_1/9_Series_(Tpy).pdf"], ["AC", "ตะกอนน้ำพาเชิงซ้อน", "https://iddindee.ldd.go.th/SoilSeries/T_1/10_Series_(AC).pdf"], ["Tpr", "เทพารักษ์", "https://iddindee.ldd.go.th/SoilSeries/T_2/1_Series_(Tpr).pdf"], ["Sg", "ไทรงาม", "https://iddindee.ldd.go.th/SoilSeries/T_2/2_Series_(Sg).pdf"], ["Tas", "ทับเสลา", "https://iddindee.ldd.go.th/SoilSeries/T_2/3_Series_(Tas).pdf"], ["Tw", "ทับกวาง", "https://iddindee.ldd.go.th/SoilSeries/T_2/4_Series_(Tw).pdf"], ["Tpk", "ทับพริก", "https://iddindee.ldd.go.th/SoilSeries/T_2/5_Series_(Tpk).pdf"], ["Tht", "ทัพทัน", "https://iddindee.ldd.go.th/SoilSeries/T_2/6_Series_(Tht).pdf"], ["Tr", "ท่าเรือ", "https://iddindee.ldd.go.th/SoilSeries/T_2/7_Series_(Tr).pdf"], ["Te", "ท่าแซะ", "https://iddindee.ldd.go.th/SoilSeries/T_2/8_Series_(Te).pdf"], ["Ti", "ท่าใหม่", "https://iddindee.ldd.go.th/SoilSeries/T_2/9_Series_(Ti).pdf"], ["Tq", "ท่าขวาง", "https://iddindee.ldd.go.th/SoilSeries/T_2/10_Series_(Tq).pdf"], ["Tc", "ท่าจีน", "https://iddindee.ldd.go.th/SoilSeries/T_2/11_Series_(Tc).pdf"], ["Tac", "ท่าฉาง", "https://iddindee.ldd.go.th/SoilSeries/T_2/12_Series_(Tac).pdf"], ["To", "ท่าตะโก", "https://iddindee.ldd.go.th/SoilSeries/T_2/13_Series_(To).pdf"], ["Tt", "ท่าตูม", "https://iddindee.ldd.go.th/SoilSeries/T_2/14_Series_(Tt).pdf"], ["Tn", "ท่าพล", "https://iddindee.ldd.go.th/SoilSeries/T_2/15_Series_(Tn).pdf"], ["Tm", "ท่าม่วง", "https://iddindee.ldd.go.th/SoilSeries/T_2/16_Series_(Tm).pdf"], ["Tim", "ท้ายเหมือง", "https://iddindee.ldd.go.th/SoilSeries/T_2/17_Series_(Tim).pdf"], ["Ty", "ท่ายาง", "https://iddindee.ldd.go.th/SoilSeries/T_2/18_Series_(Ty).pdf"], ["Tl", "ท่าลี่", "https://iddindee.ldd.go.th/SoilSeries/T_2/19_Series_(Tl).pdf"], ["Tsl", "ท่าศาลา", "https://iddindee.ldd.go.th/SoilSeries/T_2/20_Series_(Tsl).pdf"], ["Tu", "ท่าอุเทน", "https://iddindee.ldd.go.th/SoilSeries/T_2/21_Series_(Tu).pdf"], ["Tuk", "ทุ่งค่าย", "https://iddindee.ldd.go.th/SoilSeries/T_2/22_Series_(Tuk).pdf"], ["Tsr", "ทุ่งสัมฤทธิ์", "https://iddindee.ldd.go.th/SoilSeries/T_2/23_Series_(Tsr).pdf"], ["Tg", "ทุ่งหว้า", "https://iddindee.ldd.go.th/SoilSeries/T_2/24_Series_(Tg).pdf"], ["Tb", "ธนบุรี", "https://iddindee.ldd.go.th/SoilSeries/T_3/1_Series_(Tb).pdf"], ["Th", "ธวัชบุรี", "https://iddindee.ldd.go.th/SoilSeries/T_3/2_Series_(Th).pdf"], ["Tan", "ธัญบุรี", "https://iddindee.ldd.go.th/SoilSeries/T_3/3_Series_(Tan).pdf"], ["Tp", "ธาตุพนม", "https://iddindee.ldd.go.th/SoilSeries/T_3/4_Series_j_(Tp).pdf"], ["Ndg", "โนนแดง", "https://iddindee.ldd.go.th/SoilSeries/N/1_Series_(Ndg).pdf"], ["Nt", "โนนไทย", "https://iddindee.ldd.go.th/SoilSeries/N/2_Series_(Nt).pdf"], ["Np", "นครปฐม", "https://iddindee.ldd.go.th/SoilSeries/N/3_Series_(Np).pdf"], ["Nn", "นครพนม", "https://iddindee.ldd.go.th/SoilSeries/N/4_Series_(Nn).pdf"], ["Ns", "นครสวรรค์", "https://iddindee.ldd.go.th/SoilSeries/N/5_Series_(Ns).pdf"], ["Nw", "นราธิวาส", "https://iddindee.ldd.go.th/SoilSeries/N/6_Series_(Nw).pdf"], ["Nak", "นาแขม", "https://iddindee.ldd.go.th/SoilSeries/N/7_Series_(Nak).pdf"], ["Nu", "นาคู", "https://iddindee.ldd.go.th/SoilSeries/N/8_Series_(Nu).pdf"], ["Nad", "นาดูน", "https://iddindee.ldd.go.th/SoilSeries/N/9_Series_(Nad).pdf"], ["Nat", "นาทวี", "https://iddindee.ldd.go.th/SoilSeries/N/10_Series_(Nat).pdf"], ["Ntn", "นาทอน", "https://iddindee.ldd.go.th/SoilSeries/N/11_Series_(Ntn).pdf"], ["Ntm", "นาท่าม", "https://iddindee.ldd.go.th/SoilSeries/N/12_Series_(Ntm).pdf"], ["Na", "น่าน", "https://iddindee.ldd.go.th/SoilSeries/N/13_Series_(Na).pdf"], ["Nao", "นาอ้อ", "https://iddindee.ldd.go.th/SoilSeries/N/14_Series_(Nao).pdf"], ["Nal", "น้ำเลน", "https://iddindee.ldd.go.th/SoilSeries/N/15_Series_(Nal).pdf"], ["Ni", "น้ำกระจาย", "https://iddindee.ldd.go.th/SoilSeries/N/16_Series_(Ni).pdf"], ["Ncu", "น้ำซุน", "https://iddindee.ldd.go.th/SoilSeries/N/17_Series_(Ncu).pdf"], ["Nd", "น้ำดุก", "https://iddindee.ldd.go.th/SoilSeries/N/18_Series_(Nd).pdf"], ["Ng", "น้ำพอง", "https://iddindee.ldd.go.th/SoilSeries/N/19_Series_(Ng).pdf"], ["Bo", "บ่อไทย", "https://iddindee.ldd.go.th/SoilSeries/B/1_Series_(Bo).pdf"], ["Bop", "บ่อพลอย", "https://iddindee.ldd.go.th/SoilSeries/B/2_Series_(Bop).pdf"], ["Bc", "บาเจาะ", "https://iddindee.ldd.go.th/SoilSeries/B/3_Series_(Bc).pdf"], ["Bn", "บางเขน", "https://iddindee.ldd.go.th/SoilSeries/B/4_Series_(Bn).pdf"], ["Bl", "บางเลน", "https://iddindee.ldd.go.th/SoilSeries/B/5_Series_(Bl).pdf"], ["Bph", "บางแพ", "https://iddindee.ldd.go.th/SoilSeries/B/6_Series_(Bph).pdf"], ["Bak", "บางกล่ำ", "https://iddindee.ldd.go.th/SoilSeries/B/7_Series_(Bak).pdf"], ["Bk", "บางกอก", "https://iddindee.ldd.go.th/SoilSeries/B/8_Series_(Bk).pdf"], ["Bka", "บางคล้า", "https://iddindee.ldd.go.th/SoilSeries/B/9_Series_(Bka).pdf"], ["Ba", "บางนารา", "https://iddindee.ldd.go.th/SoilSeries/B/10_Series_(Ba).pdf"], ["Bp", "บางน้ำเปรี้ยว", "https://iddindee.ldd.go.th/SoilSeries/B/11_Series_(Bp).pdf"], ["Bpg", "บางปะกง", "https://iddindee.ldd.go.th/SoilSeries/B/12_Series_(Bpg).pdf"], ["Bin", "บางปะอิน", "https://iddindee.ldd.go.th/SoilSeries/B/13_Series_(Bin).pdf"], ["Ban", "บางมูลนาก", "https://iddindee.ldd.go.th/SoilSeries/B/14_Series_(Ban).pdf"], ["Brk", "บางระกำ", "https://iddindee.ldd.go.th/SoilSeries/B/15_Series_(Brk).pdf"], ["Blm", "บางละมุง", "https://iddindee.ldd.go.th/SoilSeries/B/16_Series_(Blm).pdf"], ["Bs", "บางสะพาน", "https://iddindee.ldd.go.th/SoilSeries/B/17_Series_(Bs).pdf"], ["Bpo", "บ้านโภชน์", "https://iddindee.ldd.go.th/SoilSeries/B/18_Series_(Bpo).pdf"], ["Bpi", "บ้านไผ่", "https://iddindee.ldd.go.th/SoilSeries/B/19_Series_(Bpi).pdf"], ["Bar", "บ้านไร่", "https://iddindee.ldd.go.th/SoilSeries/B/20_Series_(Bar).pdf"], ["Bag", "บ้านกลาง", "https://iddindee.ldd.go.th/SoilSeries/B/21_Series_(Bag).pdf"], ["Bi", "บ้านค่าย", "https://iddindee.ldd.go.th/SoilSeries/B/22_Series_(Bi).pdf"], ["Bg", "บ้านจ้อง", "https://iddindee.ldd.go.th/SoilSeries/B/23_Series_(Bg).pdf"], ["Bcg", "บ้านฉาง", "https://iddindee.ldd.go.th/SoilSeries/B/24_Series_(Bcg).pdf"], ["Bh", "บ้านทอน", "https://iddindee.ldd.go.th/SoilSeries/B/25_Series_(Bh).pdf"], ["Bbg", "บ้านบึง", "https://iddindee.ldd.go.th/SoilSeries/B/26_Series_(Bbg).pdf"], ["Bm", "บ้านหมี่", "https://iddindee.ldd.go.th/SoilSeries/B/27_Series_(Bm).pdf"], ["Bng", "บึงชะนัง", "https://iddindee.ldd.go.th/SoilSeries/B/28_Series_(Bng).pdf"], ["Bt", "บุญฑริก", "https://iddindee.ldd.go.th/SoilSeries/B/29_Series_(Bt).pdf"], ["Br", "บุรีรัมย์", "https://iddindee.ldd.go.th/SoilSeries/B/30_Series_(Br).pdf"], ["Bu", "สายบุรี", "https://iddindee.ldd.go.th/SoilSeries/B/31_Series%20_(Bu).pdf"], ["Po", "โป่งตอง", "https://iddindee.ldd.go.th/SoilSeries/P/1_Series_(Po).pdf"], ["Pon", "โป่งน้ำร้อน", "https://iddindee.ldd.go.th/SoilSeries/P/2_Series_(Pon).pdf"], ["Pt", "ประทาย", "https://iddindee.ldd.go.th/SoilSeries/P/3_Series_(Pt).pdf"], ["Pr", "ปราณบุรี", "https://iddindee.ldd.go.th/SoilSeries/P/4_Series_(Pr).pdf"], ["Ppk", "ปลาปาก", "https://iddindee.ldd.go.th/SoilSeries/P/5_Series_(Ppk).pdf"], ["Ptu", "ปะทิว", "https://iddindee.ldd.go.th/SoilSeries/P/6_Series_(Ptu).pdf"], ["Ptc", "ปักธงชัย", "https://iddindee.ldd.go.th/SoilSeries/P/7_Series_(Ptc).pdf"], ["Pti", "ปัตตานี", "https://iddindee.ldd.go.th/SoilSeries/P/8_Series_(Pti).pdf"], ["Pkm", "ปากคม", "https://iddindee.ldd.go.th/SoilSeries/P/9_Series_(Pkm).pdf"], ["Pac", "ปากจั่น", "https://iddindee.ldd.go.th/SoilSeries/P/10_Series_(Pac).pdf"], ["Pc", "ปากช่อง", "https://iddindee.ldd.go.th/SoilSeries/P/11_Series_(Pc).pdf"], ["Pth", "ปากท่อ", "https://iddindee.ldd.go.th/SoilSeries/P/12_Series_(Pth).pdf"], ["Ppn", "ปากพนัง", "https://iddindee.ldd.go.th/SoilSeries/P/13_Series_(Ppn).pdf"], ["Pg", "ปางไร่", "https://iddindee.ldd.go.th/SoilSeries/P/14_Series_(Pg).pdf"], ["Pad", "ปาดังเบซาร์", "https://iddindee.ldd.go.th/SoilSeries/P/15_Series_(Pad).pdf"], ["Pa", "ป่าสัก", "https://iddindee.ldd.go.th/SoilSeries/P/16_Series_(Pa).pdf"], ["Pat", "ผักกาด", "https://iddindee.ldd.go.th/SoilSeries/Ph_1/1_Series_(Pat).pdf"], ["Pl", "ผาลาด", "https://iddindee.ldd.go.th/SoilSeries/Ph_1/2_Series_(Pl).pdf"], ["Fd", "ฝั่งแดง", "https://iddindee.ldd.go.th/SoilSeries/Ph_4/1_Series_(Fd).pdf"], ["Pb", "เพชรบุรี", "https://iddindee.ldd.go.th/SoilSeries/Ph_2/1_Series_(Pb).pdf"], ["Pe", "เพชรบูรณ์", "https://iddindee.ldd.go.th/SoilSeries/Ph_2/2_Series_(Pe).pdf"], ["Pn", "เพ็ญ", "https://iddindee.ldd.go.th/SoilSeries/Ph_2/3_Series_(Pn).pdf"], ["Pae", "แพร่", "https://iddindee.ldd.go.th/SoilSeries/Ph_2/4_Series_(Pae).pdf"], ["Plo", "โพทะเล", "https://iddindee.ldd.go.th/SoilSeries/Ph_2/5_Series_(Plo).pdf"], ["Png", "โพนงาม", "https://iddindee.ldd.go.th/SoilSeries/Ph_2/6_Series_(Png).pdf"], ["Pp", "โพนพิสัย", "https://iddindee.ldd.go.th/SoilSeries/Ph_2/7_Series_(Pp).pdf"], ["Phi", "ไพศาลี", "https://iddindee.ldd.go.th/SoilSeries/Ph_2/8_Series_(Phi).pdf"], ["Ppr", "พบพระ", "https://iddindee.ldd.go.th/SoilSeries/Ph_2/9_Series_(Ppr).pdf"], ["Ptk", "พระทองคำ", "https://iddindee.ldd.go.th/SoilSeries/Ph_2/10_Series_(Ptk).pdf"], ["Prk", "พรานกระต่าย", "https://iddindee.ldd.go.th/SoilSeries/Ph_2/11_Series_(Prk).pdf"], ["Pho", "พล", "https://iddindee.ldd.go.th/SoilSeries/Ph_2/12_Series_(Pho).pdf"], ["Pao", "พะเยา", "https://iddindee.ldd.go.th/SoilSeries/Ph_2/13_Series_(Pao).pdf"], ["Pto", "พะโต๊ะ", "https://iddindee.ldd.go.th/SoilSeries/Ph_2/14_Series_(Pto).pdf"], ["Pym", "พะยอมงาม", "https://iddindee.ldd.go.th/SoilSeries/Ph_2/15_Series_(Pym).pdf"], ["Paw", "พะวง", "https://iddindee.ldd.go.th/SoilSeries/Ph_2/16_Series_(Paw).pdf"], ["Pga", "พังงา", "https://iddindee.ldd.go.th/SoilSeries/Ph_2/17_Series_(Pga).pdf"], ["Py", "พัทยา", "https://iddindee.ldd.go.th/SoilSeries/Ph_2/18_Series_(Py).pdf"], ["Ptl", "พัทลุง", "https://iddindee.ldd.go.th/SoilSeries/Ph_2/19_Series_(Ptl).pdf"], ["Ph", "พาน", "https://iddindee.ldd.go.th/SoilSeries/Ph_2/20_Series_(Ph).pdf"], ["Ptg", "พานทอง", "https://iddindee.ldd.go.th/SoilSeries/Ph_2/21_Series_(Ptg).pdf"], ["Pic", "พิจิตร", "https://iddindee.ldd.go.th/SoilSeries/Ph_2/22_Series_(Pic).pdf"], ["Pch", "พิชัย", "https://iddindee.ldd.go.th/SoilSeries/Ph_2/23_Series_(Pch).pdf"], ["Pm", "พิมาย", "https://iddindee.ldd.go.th/SoilSeries/Ph_2/24_Series_(Pm).pdf"], ["Psl", "พิษณุโลก", "https://iddindee.ldd.go.th/SoilSeries/Ph_2/25_Series_(Psl).pdf"], ["Pk", "ภูเก็ต", "https://iddindee.ldd.go.th/SoilSeries/Ph_3/1_Series_(Pk).pdf"], ["Pur", "ภูเรือ", "https://iddindee.ldd.go.th/SoilSeries/Ph_3/2_Series_(Pur).pdf"], ["Pht", "ภูทอก", "https://iddindee.ldd.go.th/SoilSeries/Ph_3/3_Series_(Pht).pdf"], ["Pu", "ภูพาน", "https://iddindee.ldd.go.th/SoilSeries/Ph_3/4_Series_(Pu).pdf"], ["Ps", "ภูสะนา", "https://iddindee.ldd.go.th/SoilSeries/Ph_3/5_Series_(Ps).pdf"], ["Ppm", "ภูผาม่าน", "https://iddindee.ldd.go.th/SoilSeries/Ph_3/6_Series_(Ppm).pdf"], ["Mt", "แม่แตง", "https://iddindee.ldd.go.th/SoilSeries/M/1_Series_(Mt).pdf"], ["Mkn", "แม่ขาน", "https://iddindee.ldd.go.th/SoilSeries/M/2_Series_(Mkn).pdf"], ["Mc", "แม่จาง", "https://iddindee.ldd.go.th/SoilSeries/M/3_Series_(Mc).pdf"], ["Mta", "แม่ทะ", "https://iddindee.ldd.go.th/SoilSeries/M/4_Series_(Mta).pdf"], ["Mpc", "แม่ประจันต์", "https://iddindee.ldd.go.th/SoilSeries/M/5_Series_(Mpc).pdf"], ["Mrm", "แม่ระมาด", "https://iddindee.ldd.go.th/SoilSeries/M/6_Series_(Mrm).pdf"], ["Mr", "แม่ริม", "https://iddindee.ldd.go.th/SoilSeries/M/7_Series_(Mr).pdf"], ["Ms", "แม่สาย", "https://iddindee.ldd.go.th/SoilSeries/M/8_Series_(Ms).pdf"], ["Mi", "แม่อิง", "https://iddindee.ldd.go.th/SoilSeries/M/9_Series_(Mi).pdf"], ["Mn", "มโนรมย์", "https://iddindee.ldd.go.th/SoilSeries/M/11_Series_(Mn).pdf"], ["Ml", "มวกเหล็ก", "https://iddindee.ldd.go.th/SoilSeries/M/12_Series_(Ml).pdf"], ["Mm", "ม่วงค่อม", "https://iddindee.ldd.go.th/SoilSeries/M/13_Series_(Mm).pdf"], ["Ma", "มหาโพธิ์", "https://iddindee.ldd.go.th/SoilSeries/M/14_Series_(Ma).pdf"], ["Msk", "มหาสารคาม", "https://iddindee.ldd.go.th/SoilSeries/M/15_Series_(Msk).pdf"], ["Mak", "มะขาม", "https://iddindee.ldd.go.th/SoilSeries/M/16_Series_(Mak).pdf"], ["Mb", "มาบบอน", "https://iddindee.ldd.go.th/SoilSeries/M/18_Series_(Mb).pdf"], ["Mu", "มูโน๊ะ", "https://iddindee.ldd.go.th/SoilSeries/M/19_Series_(Mu).pdf"], ["Mik", "ไม้ขาว", "https://iddindee.ldd.go.th/SoilSeries/M/20_Series_(Mik).pdf"], ["Yt", "ยโสธร", "https://iddindee.ldd.go.th/SoilSeries/Y/1_Series_(Yt).pdf"], ["Yl", "ยางตลาด", "https://iddindee.ldd.go.th/SoilSeries/Y/3_Series_(Yl).pdf"], ["Yk", "ย่านตาขาว", "https://iddindee.ldd.go.th/SoilSeries/Y/4_Series_(Yk).pdf"], ["Yg", "ยี่งอ", "https://iddindee.ldd.go.th/SoilSeries/Y/5_Series_(Yg).pdf"], ["Ya", "ยะลา", "https://iddindee.ldd.go.th/SoilSeries/Y/2_Series_(Ya).pdf"], ["Rn", "เรณู", "https://iddindee.ldd.go.th/SoilSeries/R/1_Series_(Rn).pdf"], ["Re", "ร้อยเอ็ด", "https://iddindee.ldd.go.th/SoilSeries/R/2_Series_(Re).pdf"], ["Ra", "ระแงะ", "https://iddindee.ldd.go.th/SoilSeries/R/3_Series__(Ra).pdf"], ["Ran", "ระโนด", "https://iddindee.ldd.go.th/SoilSeries/R/4_Series_(Ran).pdf"], ["Rg", "ระนอง", "https://iddindee.ldd.go.th/SoilSeries/R/5_Series_(Rg).pdf"], ["Ry", "ระยอง", "https://iddindee.ldd.go.th/SoilSeries/R/6_Series_(Ry).pdf"], ["Rs", "รังสิต", "https://iddindee.ldd.go.th/SoilSeries/R/7_Series_(Rs).pdf"], ["Rb", "ราชบุรี", "https://iddindee.ldd.go.th/SoilSeries/R/8_Series_(Rb).pdf"], ["Ro", "รือเสาะ", "https://iddindee.ldd.go.th/SoilSeries/R/9_Series_(Ro).pdf"], ["Lo", "เลย", "https://iddindee.ldd.go.th/SoilSeries/L/1_Series_(Lo).pdf"], ["Lao", "เลาขวัญ", "https://iddindee.ldd.go.th/SoilSeries/L/2_Series_(Lao).pdf"], ["Lb", "ลพบุรี", "https://iddindee.ldd.go.th/SoilSeries/L/3_Series_(Lb).pdf"], ["Lgu", "ละงู", "https://iddindee.ldd.go.th/SoilSeries/L/4_Series_(Lgu).pdf"], ["Lh", "ละหาน", "https://iddindee.ldd.go.th/SoilSeries/L/5_Series_(Lh).pdf"], ["Lah", "ละหานทราย", "https://iddindee.ldd.go.th/SoilSeries/L/6_Series_(Lah).pdf"], ["Le", "ลับแล", "https://iddindee.ldd.go.th/SoilSeries/L/7_Series_(Le).pdf"], ["Ly", "ลาดหญ้า", "https://iddindee.ldd.go.th/SoilSeries/L/8_Series_(Ly).pdf"], ["Lsk", "ลานสัก", "https://iddindee.ldd.go.th/SoilSeries/L/9_Series_(Lsk).pdf"], ["Lam", "ลำแก่น", "https://iddindee.ldd.go.th/SoilSeries/L/10_Series_(Lam).pdf"], ["Ln", "ลำนารายณ์", "https://iddindee.ldd.go.th/SoilSeries/L/11_Series_(Ln).pdf"], ["Lp", "ลำปาง", "https://iddindee.ldd.go.th/SoilSeries/L/12_Series_(Lp).pdf"], ["Lg", "ลำพญากลาง", "https://iddindee.ldd.go.th/SoilSeries/L/13_Series_(Lg).pdf"], ["Ll", "ลำภูรา", "https://iddindee.ldd.go.th/SoilSeries/L/14_Series_(Ll).pdf"], ["Ls", "ลำสนธิ", "https://iddindee.ldd.go.th/SoilSeries/L/15_Series_(Ls).pdf"], ["Li", "ลี้", "https://iddindee.ldd.go.th/SoilSeries/L/16_Series_(Li).pdf"], ["Wch", "เวียงชัย", "https://iddindee.ldd.go.th/SoilSeries/W/1_Series_(Wch).pdf"], ["Wi", "วังไห", "https://iddindee.ldd.go.th/SoilSeries/W/2_Series_(Wi).pdf"], ["Wc", "วังชมพู", "https://iddindee.ldd.go.th/SoilSeries/W/3_Series_(Wc).pdf"], ["Wat", "วังตง", "https://iddindee.ldd.go.th/SoilSeries/W/4_Series_(Wat).pdf"], ["Wto", "วังทอง", "https://iddindee.ldd.go.th/SoilSeries/W/5_Series_(Wto).pdf"], ["Wk", "วังน้ำเขียว", "https://iddindee.ldd.go.th/SoilSeries/W/6_Series_(Wk).pdf"], ["Wny", "วังน้ำเย็น", "https://iddindee.ldd.go.th/SoilSeries/W/7_Series_(Wny).pdf"], ["Ws", "วังสะพุง", "https://iddindee.ldd.go.th/SoilSeries/W/8_Series_(Ws).pdf"], ["Wa", "วัฒนา", "https://iddindee.ldd.go.th/SoilSeries/W/9_Series_(Wa).pdf"], ["Wp", "วัลเปรียง", "https://iddindee.ldd.go.th/SoilSeries/W/10_Series_(Wp).pdf"], ["Wn", "วาริน", "https://iddindee.ldd.go.th/SoilSeries/W/11_Series_(Wn).pdf"], ["Wb", "วิเชียรบุรี", "https://iddindee.ldd.go.th/SoilSeries/W/12_Series_(Wb).pdf"], ["Vi", "วิสัย", "https://iddindee.ldd.go.th/SoilSeries/W/13_Series_(Vi).pdf"], ["Sri", "ศรีเทพ", "https://iddindee.ldd.go.th/SoilSeries/S_1/1_Series_(Sri).pdf"], ["Smi", "ศรีเมืองใหม่", "https://iddindee.ldd.go.th/SoilSeries/S_1/2_Series_(Smi).pdf"], ["Sik", "ศรีขรภูมิ", "https://iddindee.ldd.go.th/SoilSeries/S_1/3_Series_(Sik).pdf"], ["Sr", "ศรีราชา", "https://iddindee.ldd.go.th/SoilSeries/S_1/4_Series_(Sr).pdf"], ["Ssk", "ศรีสะเกษ", "https://iddindee.ldd.go.th/SoilSeries/S_1/5_Series_(Ssk).pdf"], ["Ss", "ศรีสงคราม", "https://iddindee.ldd.go.th/SoilSeries/S_1/6_Series_(Ss).pdf"], ["Sir", "ศรีสัชนาลัย", "https://iddindee.ldd.go.th/SoilSeries/S_1/7_Series_(Sir).pdf"], ["Ssr", "ศรีสำโรง", "https://iddindee.ldd.go.th/SoilSeries/S_1/8_Series_(Ssr).pdf"], ["Se", "เสนา", "https://iddindee.ldd.go.th/SoilSeries/S_2/1_Series_(Se).pdf"], ["Sk", "สกล", "https://iddindee.ldd.go.th/SoilSeries/S_2/2_Series_(Sk).pdf"], ["Sng", "สงขลา", "https://iddindee.ldd.go.th/SoilSeries/S_2/3_Series_(Sng).pdf"], ["Suk", "สตึก", "https://iddindee.ldd.go.th/SoilSeries/S_2/4_Series_(Suk).pdf"], ["Stu", "สตูล", "https://iddindee.ldd.go.th/SoilSeries/S_2/5_Series_(Stu).pdf"], ["So", "สบปราบ", "https://iddindee.ldd.go.th/SoilSeries/S_2/6_Series_(So).pdf"], ["Sat", "สมอทอด", "https://iddindee.ldd.go.th/SoilSeries/S_2/7_Series_(Sat).pdf"], ["Sm", "สมุทรปราการ", "https://iddindee.ldd.go.th/SoilSeries/S_2/8_Series_(Sm).pdf"], ["Sso", "สมุทรสงคราม", "https://iddindee.ldd.go.th/SoilSeries/S_2/9_Series_(Sso).pdf"], ["Sa", "สรรพยา", "https://iddindee.ldd.go.th/SoilSeries/S_2/10_Series_(Sa).pdf"], ["Ska", "สระแก้ว", "https://iddindee.ldd.go.th/SoilSeries/S_2/11_Series_(Ska).pdf"], ["Sab", "สระโบสถ์", "https://iddindee.ldd.go.th/SoilSeries/S_2/12_Series_(Sab).pdf"], ["Sb", "สระบุรี", "https://iddindee.ldd.go.th/SoilSeries/S_2/13_Series_(Sb).pdf"], ["Sw", "สวี", "https://iddindee.ldd.go.th/SoilSeries/S_2/14_Series_(Sw).pdf"], ["Sd", "สะเดา", "https://iddindee.ldd.go.th/SoilSeries/S_2/15_Series_(Sd).pdf"], ["Stn", "สะท้อน", "https://iddindee.ldd.go.th/SoilSeries/S_2/16_Series_(Stn).pdf"], ["Sh", "สัตหีบ", "https://iddindee.ldd.go.th/SoilSeries/S_2/17_Series_(Sh).pdf"], ["Sai", "สันทราย", "https://iddindee.ldd.go.th/SoilSeries/S_2/18_Series_(Sai).pdf"], ["Sp", "สันป่าตอง", "https://iddindee.ldd.go.th/SoilSeries/S_2/19_Series_(Sp).pdf"], ["Sin", "สิงห์บุรี", "https://iddindee.ldd.go.th/SoilSeries/S_2/21_Series_(Sin).pdf"], ["Si", "สีคิ้ว", "https://iddindee.ldd.go.th/SoilSeries/S_2/22_Series_(Si).pdf"], ["St", "สีทน", "https://iddindee.ldd.go.th/SoilSeries/S_2/23_Series_(St).pdf"], ["Skt", "สุโขทัย", "https://iddindee.ldd.go.th/SoilSeries/S_2/24_Series_(Skt).pdf"], ["Gk", "สุไหงโกลก", "https://iddindee.ldd.go.th/SoilSeries/S_2/25_Series_(Gk).pdf"], ["Pi", "สุไหงปาดี", "https://iddindee.ldd.go.th/SoilSeries/S_2/26_Series_(Pi).pdf"], ["Su", "สุรินทร์", "https://iddindee.ldd.go.th/SoilSeries/S_2/27_Series_(Su).pdf"], ["Sn", "สูงเนิน", "https://iddindee.ldd.go.th/SoilSeries/S_2/28_Series_(Sn).pdf"], ["Nk", "หนองแก", "https://iddindee.ldd.go.th/SoilSeries/H/1_Series_(Nk).pdf"], ["Nkg", "หนองกุง", "https://iddindee.ldd.go.th/SoilSeries/H/2_Series_(Nkg).pdf"], ["Nok", "หนองคล้า", "https://iddindee.ldd.go.th/SoilSeries/H/3_Series_(Nok).pdf"], ["Nch", "หนองฉาง", "https://iddindee.ldd.go.th/SoilSeries/H/4_Series_(Nch).pdf"], ["Noy", "หนองญาติ", "https://iddindee.ldd.go.th/SoilSeries/H/5_Series_(Noy).pdf"], ["Nb", "หนองบอน", "https://iddindee.ldd.go.th/SoilSeries/H/6_Series_(Nb).pdf"], ["Nbd", "หนองบัวแดง", "https://iddindee.ldd.go.th/SoilSeries/H/7_Series_(Nbd).pdf"], ["Nbn", "หนองบุญนาก", "https://iddindee.ldd.go.th/SoilSeries/H/8_Series_(Nbn).pdf"], ["Nm", "หนองมด", "https://iddindee.ldd.go.th/SoilSeries/H/9_Series_(Nm).pdf"], ["Lk", "หล่มเก่า", "https://iddindee.ldd.go.th/SoilSeries/H/10_Series_(Lk).pdf"], ["La", "หล่มสัก", "https://iddindee.ldd.go.th/SoilSeries/H/11_Series_(La).pdf"], ["Lan", "หลังสวน", "https://iddindee.ldd.go.th/SoilSeries/H/12_Series_(Lan).pdf"], ["Ht", "ห้วยแถลง", "https://iddindee.ldd.go.th/SoilSeries/H/13_Series_(Ht).pdf"], ["Hp", "ห้วยโป่ง", "https://iddindee.ldd.go.th/SoilSeries/H/14_Series_(Hp).pdf"], ["Ho", "ห้วยยอด", "https://iddindee.ldd.go.th/SoilSeries/H/15_Series_(Ho).pdf"], ["Hh", "หัวหิน", "https://iddindee.ldd.go.th/SoilSeries/H/16_Series_(Hh).pdf"], ["Hc", "ห้างฉัตร", "https://iddindee.ldd.go.th/SoilSeries/H/17_Series_(Hc).pdf"], ["Hd", "หางดง", "https://iddindee.ldd.go.th/SoilSeries/H/18_Series_(Hd).pdf"], ["Hy", "หาดใหญ่", "https://iddindee.ldd.go.th/SoilSeries/H/19_Series_(Hy).pdf"], ["Hk", "หินกอง", "https://iddindee.ldd.go.th/SoilSeries/H/20_Series_(Hk).pdf"], ["Hs", "หินซ้อน", "https://iddindee.ldd.go.th/SoilSeries/H/21_Series_(Hs).pdf"], ["Hg", "หุบกระพง", "https://iddindee.ldd.go.th/SoilSeries/H/22_Series_(Hg).pdf"], ["Oc", "โอลำเจียก", "https://iddindee.ldd.go.th/SoilSeries/O/1_Series_(Oc).pdf"], ["Ok", "องครักษ์", "https://iddindee.ldd.go.th/SoilSeries/O/2_Series_(Ok).pdf"], ["On", "อ้น", "https://iddindee.ldd.go.th/SoilSeries/O/3_Series_(On).pdf"], ["Ay", "อยุธยา", "https://iddindee.ldd.go.th/SoilSeries/O/4_Series_(Ay).pdf"], ["Ar", "อรัญประเทศ", "https://iddindee.ldd.go.th/SoilSeries/O/5_Series_(Ar).pdf"], ["Ak", "อ่าวลึก", "https://iddindee.ldd.go.th/SoilSeries/O/6_Series_(Ak).pdf"], ["Ud", "อุดร", "https://iddindee.ldd.go.th/SoilSeries/O/7_Series_(Ud).pdf"], ["Utt", "อุตรดิตถ์", "https://iddindee.ldd.go.th/SoilSeries/O/8_Series_(Utt).pdf"], ["Uti", "อุทัย", "https://iddindee.ldd.go.th/SoilSeries/O/9_Series_(Uti).pdf"], ["Ub", "อุบล", "https://iddindee.ldd.go.th/SoilSeries/O/10_Series_(Ub).pdf"]], NAT={"provinces":77,"total_rai":322716043,"total_km2":516346,"series_codes":453,"polygons":154512,"top_series":[["SC","พื้นที่ลาดชันเชิงซ้อน",103495732,32.07,65,"62","-"],["Pu","ภูพาน",8387195,2.599,23,"40B","ต่ำ"],["Ptc","ปักธงชัย",7336758,2.273,23,"40B","ต่ำ"],["W","พื้นที่น้ำ",6021514,1.866,76,"W","-"],["Pp","โพนพิสัย",5864861,1.817,9,"49B","ต่ำ"],["Re","ร้อยเอ็ด",4263515,1.321,17,"17","ต่ำ"],["Ndg","โนนแดง",3749282,1.162,17,"22sa","ต่ำ"],["Msk","มหาสารคาม",3723396,1.154,15,"44B","ต่ำ"],["Kmr","เขมราฐ",3254263,1.008,18,"37Bfl","ต่ำ"],["Cni","ชำนิ",3224719,0.999,14,"15hi","ต่ำ"],["Ws","วังสะพุง",3153550,0.977,32,"55","ปานกลาง"],["Kp","กำแพงเพชร",2841650,0.881,15,"33","ปานกลาง"],["Wk-RC","หน่วยดินเชิงซ้อนชุดดินวังน้ำเขียวและที่ดินหินพื้น*",2780680,0.862,25,"48C/RC","ต่ำ"],["Ptk","พระทองคำ",2722682,0.844,17,"40B","ต่ำ"],["Skt","สุโขทัย",2588665,0.802,9,"7","ต่ำ"],["Te","ท่าแซะ",2572880,0.797,18,"34B","ต่ำ"],["Kg","คำบง",2525615,0.783,18,"41B","ต่ำ"],["Ty","ท่ายาง",2421835,0.75,27,"48","ปานกลาง"],["Kpg","เขาพลอง",2321590,0.719,11,"40","ต่ำ"],["Nbn","หนองบุญนาก",2089972,0.648,18,"18","ต่ำ"],["Ml","มวกเหล็ก",2025617,0.628,33,"47","ปานกลาง"],["Ppk","ปลาปาก",1976930,0.613,6,"49B","ต่ำ"],["Lah","ละหานทราย",1921888,0.596,21,"22hi","ต่ำ"],["Pho","พล",1894754,0.587,16,"37fl","ต่ำ"],["Ht","ห้วยแถลง",1893293,0.587,17,"40B","ต่ำ"],["Mr","แม่ริม",1867920,0.579,21,"48","ต่ำ"],["Lb","ลพบุรี",1821139,0.564,12,"28","สูง"],["Pto","พะโต๊ะ",1804326,0.559,17,"50C","ต่ำ"],["Th","ธวัชบุรี",1788710,0.554,18,"7","ปานกลาง"],["Tkt","ตะกั่วทุ่ง",1756202,0.544,14,"13","สูง"],["Rs","รังสิต",1540578,0.477,10,"11","ปานกลาง"],["Li","ลี้",1532750,0.475,17,"47","ปานกลาง"],["Ro","รือเสาะ",1513381,0.469,17,"32","ปานกลาง"],["Chp","ชุมพลบุรี",1476685,0.458,23,"38","ต่ำ"],["Bk","บางกอก",1441990,0.447,11,"3","ปานกลาง"],["Sp","สันป่าตอง",1432811,0.444,12,"40","ต่ำ"],["Ly","ลาดหญ้า",1416842,0.439,22,"56","ต่ำ"],["Tk","ตาคลี",1403357,0.435,18,"52","สูง"],["AC","ตะกอนน้ำพาเชิงซ้อน",1387665,0.43,48,"59","ปานกลาง"],["Ks","กำแพงแสน",1375316,0.426,7,"33","ปานกลาง"]],"groups":[["62",71636747,1,22.2],["SC",31858984,1,9.87],["40B",22092497,19,6.85],["7",10360866,23,3.21],["33",7244652,14,2.24],["W",6021514,1,1.87],["40",5744074,12,1.78],["22",5436545,10,1.68],["49B",5190688,4,1.61],["18",4887693,15,1.51],["48",4726070,15,1.46],["4",4702266,12,1.46],["41B",4213110,3,1.31],["3",4121563,8,1.28],["34B",4016891,13,1.24],["35B",3754403,14,1.16],["15hi",3224719,1,1.0],["5",3208543,8,0.99],["47",2972738,10,0.92],["35",2964865,15,0.92],["17",2929217,13,0.91],["31B",2892972,8,0.9],["22sa",2803052,1,0.87],["6",2729525,17,0.85],["44B",2469139,7,0.77],["11",2421325,3,0.75],["16",2376388,7,0.74],["29",2209735,8,0.68],["55B",2202062,6,0.68],["37Bfl",2134435,2,0.66],["2",2079798,4,0.64],["15",2049915,9,0.64],["39B",2042162,4,0.63],["49B/49Bb",1992489,1,0.62],["55",1923833,5,0.6],["56B",1869798,9,0.58],["13",1827121,2,0.57],["48B",1811538,7,0.56],["36B",1795730,8,0.56],["28",1753176,5,0.54],["1",1730572,6,0.54],["56",1699222,6,0.53],["47C",1680505,7,0.52],["38",1677266,4,0.52],["46B",1676648,3,0.52],["45B",1643538,6,0.51],["50C",1634682,4,0.51],["48C",1592473,5,0.49],["32",1590472,5,0.49],["8",1461674,5,0.45],["48C/RC",1342578,2,0.42],["17hi",1289576,4,0.4],["22hi",1267635,1,0.39],["36",1251519,6,0.39],["29B",1226236,5,0.38],["49Bb",1226031,1,0.38],["48D/RC",1200037,2,0.37],["26",1139319,3,0.35],["20",1068399,2,0.33],["37fl",1024616,2,0.32],["54",1020120,6,0.32],["46",963435,6,0.3],["34C",956329,9,0.3],["7hi",946990,4,0.29],["22Bsa",946230,1,0.29],["10",925322,3,0.29],["F",900218,1,0.28],["53C",895541,3,0.28],["43",886411,9,0.27],["34",865398,7,0.27],["20f",851837,2,0.26],["26C",824871,7,0.26],["36b",809812,3,0.25],["59",797411,1,0.25],["41Bb",791308,1,0.25],["52B",744082,1,0.23],["24",730420,1,0.23],["40B/22Bhisa",725753,1,0.22],["U",696919,1,0.22],["54B",690987,5,0.21],["51D",670035,6,0.21],["19hi",667779,1,0.21],["26B",655140,13,0.2],["31",642300,8,0.2],["37Bb",638965,1,0.2],["47B",605274,8,0.19],["25Bhi",585856,1,0.18],["21",574905,2,0.18],["14",556210,3,0.17],["19Bhi",556086,1,0.17],["25",526413,7,0.16],["50D",495600,1,0.15],["12",479194,1,0.15],["52",464886,1,0.14],["43B",439948,3,0.14],["ES",423250,1,0.13],["60",403971,1,0.13],["40C",393928,6,0.12],["40B/41B",389563,4,0.12],["AQ",386319,1,0.12],["51C",359495,7,0.11],["41b",356556,1,0.11],["38/4",346446,2,0.11],["50B",331626,1,0.1],["26D",331269,3,0.1],["39",327605,5,0.1],["45C",326412,7,0.1],["56C",318920,5,0.1],["20/20f",312770,1,0.1],["33/33b",307981,1,0.1],["28B",293381,2,0.09],["38B",273145,2,0.08],["MA",239389,1,0.07],["l",231877,1,0.07],["19",226841,3,0.07],["47C/55C",226700,2,0.07],["44",217929,3,0.07],["33b",214507,3,0.07],["31C",210993,3,0.07],["33B",210116,4,0.07],["40B/40Bb",209360,1,0.06],["49B/25Bhi",208077,1,0.06],["17Bhi",205835,1,0.06],["53B",202323,4,0.06],["42",201139,1,0.06],["60B",186284,1,0.06],["23",181909,3,0.06],["40b",165647,2,0.05],["27C",164126,1,0.05],["55C",163970,2,0.05],["39C",159117,4,0.05],["32col",158225,1,0.05],["37Bb/44B",157242,1,0.05],["37col",152827,1,0.05],["RC",151679,1,0.05],["56/48",147843,2,0.05],["58",143060,1,0.04],["32B",137728,3,0.04],["48C/40C",136709,1,0.04],["40C/RC",133416,1,0.04],["7/4",132389,1,0.04],["56C/48C",128219,2,0.04],["51B",124491,3,0.04],["30",123605,2,0.04],["MARSH",123327,1,0.04],["48B/RC",121498,1,0.04],["47D",118953,5,0.04],["48D",118762,3,0.04],["40/48",114570,2,0.04],["57",112900,1,0.03],["53D/26D",107063,1,0.03],["ML",104994,1,0.03],["51E",99700,2,0.03],["41B/44B",98494,2,0.03],["25B",96365,2,0.03],["34D",95211,4,0.03],["25hi",91581,1,0.03],["40Bb/41Bb",89451,2,0.03],["41",89365,2,0.03],["50C/51C",82630,1,0.03],["52C",81484,1,0.03],["40B/RC",79588,1,0.02],["47B/RL",78958,2,0.02],["22B",77820,1,0.02],["RL",76174,1,0.02],["27B",74725,2,0.02],["32Bfl",72185,1,0.02],["38/33",69655,2,0.02],["50",66566,2,0.02],["20hi",65696,1,0.02],["50D/51D",64187,1,0.02],["44B/40B",62998,1,0.02],["37Bfl/37Bbcol",61135,1,0.02],["29Bb",60165,1,0.02],["35b",59722,4,0.02],["40Bb",57264,1,0.02],["38/7",55255,1,0.02],["56C/RC",53410,1,0.02],["48C/RL",51787,1,0.02],["57/58",50080,1,0.02],["37",50076,2,0.02],["43/23",47293,1,0.01],["33b/4",45848,1,0.01],["24B",43030,1,0.01],["3/8",42047,1,0.01],["P",40993,1,0.01],["22cosi",40332,1,0.01],["53E",39979,1,0.01],["35/48",39110,1,0.01],["35B/48B",37344,1,0.01],["45D",37318,3,0.01],["29C",37009,1,0.01],["52Budic",36010,1,0.01],["42B",35621,1,0.01],["47Bb",35346,2,0.01],["MARS",33954,1,0.01],["I",33002,1,0.01],["49b",32601,1,0.01],["37fsi",31990,1,0.01],["36B/36Bb",31660,1,0.01],["47B/RC",30166,2,0.01],["51D/53D",29587,1,0.01],["44B/37Bbcol",29326,1,0.01],["48E/RC",28570,1,0.01],["22/18",27991,1,0.01],["46C",27800,1,0.01],["56D",27128,2,0.01],["21/4",27101,1,0.01],["37fl/36",26209,1,0.01],["29C/47C",25695,1,0.01],["38Bs",25518,1,0.01],["3sa",23518,1,0.01],["SALT FARM",21462,1,0.01],["47C/RC",21244,2,0.01],["47B/55B",20052,2,0.01],["28B/RL",19461,1,0.01],["AP",18295,1,0.01],["52B/28B",17618,1,0.01],["51C/53C",17440,1,0.01],["4/33",16776,1,0.01],["32/32col",15495,1,0.0],["9",15482,1,0.0],["56B/RL",15119,1,0.0],["31/55",14821,1,0.0],["50E",13866,2,0.0],["34D/RC",12800,1,0.0],["17B",12002,1,0.0],["47D/RC",11960,1,0.0],["BEACH",11754,1,0.0],["10/57",11578,1,0.0],["SAND BAR",10621,1,0.0],["38B/33B",10254,1,0.0],["EC",9539,1,0.0],["33/38",8810,1,0.0],["37b",8783,1,0.0],["29E",6972,1,0.0],["47C/RL",6544,1,0.0],["55B/RC",5859,2,0.0],["33b/7",5668,1,0.0],["55B/31B",5604,1,0.0],["36/19hi",5454,1,0.0],["45",5384,1,0.0],["48E",5296,1,0.0],["56D/48D",5184,1,0.0],["28b",4930,1,0.0],["52B/RC",4851,1,0.0],["55C/RL",4659,1,0.0],["34B/45B",4204,1,0.0],["10/14",4124,1,0.0],["32col/32",4028,1,0.0],["31Bb",3487,1,0.0],["27",3486,1,0.0],["GC",3360,1,0.0],["40/22hisa",2867,1,0.0],["56/RC",2821,1,0.0],["53D",2801,1,0.0],["51E/RC",2758,1,0.0],["35Bb",2355,1,0.0],["51D/50D",2245,1,0.0],["49",2207,1,0.0],["50D/RC",2126,1,0.0],["31b",1599,1,0.0],["34C/RC",1471,1,0.0],["48/56",1000,1,0.0],["20col",935,1,0.0],["36C",868,1,0.0],["47E/RC",831,1,0.0],["50B/51B",712,1,0.0],["56B/48B",416,1,0.0],["1B",346,1,0.0],["6B",252,1,0.0],["48B/56B",135,1,0.0],["24sa",56,1,0.0]],"fertility":{"ต่ำ":139485246,"-":113034371,"ปานกลาง":63482223,"สูง":6411249,"ต่ำถึงปานกลาง":302954},"regions":{"ภาคเหนือ":107535450,"ภาคตะวันออกเฉียงเหนือ":104336716,"ภาคใต้":45801391,"ภาคกลาง":43541374,"ภาคตะวันออก":21501112},"provs":[{"code":"anc","name":"อำนาจเจริญ","region":"ภาคตะวันออกเฉียงเหนือ","polygons":1575,"series":44,"area_rai":2039963,"bounds":[104.4187,15.5374,105.0603,16.2834],"top":[["Pu","ภูพาน",376749],["Kmr","เขมราฐ",272178],["Ptc","ปักธงชัย",210157],["Msk","มหาสารคาม",118133],["Nu-Kg","หน่วยดินเชิงซ้อนชุดดินนาคูและชุดดินคำบง",114645]],"fert":{"-":66655,"ต่ำ":1946714,"ปานกลาง":26594}},{"code":"atg","name":"อ่างทอง","region":"ภาคกลาง","polygons":46,"series":11,"area_rai":594229,"bounds":[100.1914,14.439,100.5157,14.8019],"top":[["Sin","สิงห์บุรี",275869],["Np","นครปฐม",86834],["Cm","เชียงใหม่",61603],["Cn","ชัยนาท",58080],["Bl","บางเลน",30425]],"fert":{"-":4048,"ปานกลาง":590181}},{"code":"aya","name":"พระนครศรีอยุธยา","region":"ภาคกลาง","polygons":111,"series":16,"area_rai":1592298,"bounds":[100.2249,14.1104,100.8235,14.673],"top":[["Ay","ชุดดินอยุธยา",461521],["Se","เสนา",304904],["Rs","รังสิต",245759],["Cm","เชียงใหม่",119239],["Bn","บางเขน",101754]],"fert":{"-":16122,"ปานกลาง":1576177}},{"code":"bkk","name":"กรุงเทพมหานคร","region":"ภาคกลาง","polygons":15,"series":14,"area_rai":980032,"bounds":[100.3279,13.486,100.938,13.9546],"top":[["Bk","บางกอก",361354],["Cc","ฉะเชิงเทรา",227015],["Tb","ธนบุรี",172790],["Bp","บางน้ำเปรี้ยว",65304],["AQ","พื้นที่เลี้ยงสัตว์น้ำ",44842]],"fert":{"-":53475,"ปานกลาง":922339,"สูง":4218}},{"code":"bkn","name":"บึงกาฬ","region":"ภาคตะวันออกเฉียงเหนือ","polygons":2337,"series":32,"area_rai":2487720,"bounds":[103.2433,17.7712,104.1903,18.4488],"top":[["Pp","โพนพิสัย",704474],["Ppk","ปลาปาก",459830],["Nn","นครพนม",206290],["Nbn","หนองบุญนาก",202336],["Ptk","พระทองคำ",196877]],"fert":{"-":203846,"ต่ำ":2202504,"ปานกลาง":81370}},{"code":"brm","name":"บุรีรัมย์","region":"ภาคตะวันออกเฉียงเหนือ","polygons":3332,"series":55,"area_rai":6276325,"bounds":[102.4313,14.1306,103.5049,15.7962],"top":[["Cni","ชำนิ",1392002],["Ptc","ปักธงชัย",551533],["Re","ร้อยเอ็ด",487162],["Ndg","โนนแดง",340536],["Kng","คง",331948]],"fert":{"-":300102,"ต่ำ":5394221,"ปานกลาง":582002}},{"code":"cbi","name":"ชลบุรี","region":"ภาคตะวันออก","polygons":406,"series":55,"area_rai":2815367,"bounds":[100.7645,12.5079,101.7186,13.5896],"top":[["Mb","มาบบอน",608749],["Dr","ดอนไร่",409300],["Sh","สัตหีบ",259776],["SC","พื้นที่ลาดชันเชิงซ้อน",241750],["Bbg","บ้านบึง",143642]],"fert":{"-":470344,"ต่ำ":1981054,"ปานกลาง":360879,"สูง":3089}},{"code":"cco","name":"ฉะเชิงเทรา","region":"ภาคตะวันออก","polygons":221,"series":49,"area_rai":3228127,"bounds":[100.8479,13.1785,101.9901,13.9764],"top":[["Cc","ฉะเชิงเทรา",422553],["Bka","บางคล้า",416464],["Ty","ท่ายาง",374186],["Dr","ดอนไร่",313367],["Bk","บางกอก",256564]],"fert":{"-":182582,"ต่ำ":1302150,"ปานกลาง":1693952,"สูง":49443}},{"code":"cmi","name":"เชียงใหม่","region":"ภาคเหนือ","polygons":4997,"series":48,"area_rai":13785960,"bounds":[98.045,17.2423,99.573,20.1475],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",10464617],["Hd","หางดง",455077],["U","พื้นที่ชุมชน",348327],["Sp","สันป่าตอง",290815],["Mt","แม่แตง",257576]],"fert":{"-":10977503,"ต่ำ":1756060,"ปานกลาง":999359,"สูง":53038}},{"code":"cnt","name":"ชัยนาท","region":"ภาคกลาง","polygons":122,"series":26,"area_rai":1567779,"bounds":[99.7196,14.9018,100.3516,15.4175],"top":[["Kpg","เขาพลอง",361378],["Cn","ชัยนาท",235109],["Nch","หนองฉาง",194701],["Mn","มโนรมย์",146937],["Sin","สิงห์บุรี",146468]],"fert":{"-":37220,"ต่ำ":746710,"ปานกลาง":776339,"สูง":7510}},{"code":"cpm","name":"ชัยภูมิ","region":"ภาคตะวันออกเฉียงเหนือ","polygons":3438,"series":52,"area_rai":7925466,"bounds":[101.3171,15.3314,102.4594,16.7307],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",2546273],["Pu","ภูพาน",1109104],["Wi","วังไห",713728],["Ptc","ปักธงชัย",256471],["Wk-RC","หน่วยดินเชิงซ้อนชุดดินวังน้ำเขียวและที่ดินหินพื้น*",213353]],"fert":{"-":2669236,"ต่ำ":3435952,"ปานกลาง":1820278}},{"code":"cpn","name":"ชุมพร","region":"ภาคใต้","polygons":4646,"series":65,"area_rai":3750618,"bounds":[98.6267,9.6007,99.5382,11.0335],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",1704806],["Ro","รือเสาะ",213794],["Pto","พะโต๊ะ",192329],["Kh","คอหงษ์",188315],["Sw","สวี",128527]],"fert":{"-":1730159,"ต่ำ":1614463,"ปานกลาง":318627,"สูง":87369}},{"code":"cri","name":"เชียงราย","region":"ภาคเหนือ","polygons":6783,"series":37,"area_rai":7240121,"bounds":[99.2584,19.0,100.5778,20.4649],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",4192101],["Ph","พาน",526732],["Hd","หางดง",434573],["Ws","วังสะพุง",202882],["Cr","เชียงราย",182339]],"fert":{"-":4228319,"ต่ำ":1621667,"ปานกลาง":1390135}},{"code":"cti","name":"จันทบุรี","region":"ภาคตะวันออก","polygons":555,"series":83,"area_rai":3999461,"bounds":[101.6856,12.2889,102.5361,13.3356],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",1007773],["Te","ท่าแซะ",292005],["Tc","ท่าจีน",201944],["Ho","ห้วยยอด",189611],["Pto","พะโต๊ะ",153207]],"fert":{"-":1098799,"ต่ำ":1740062,"ปานกลาง":906160,"สูง":254440}},{"code":"kbi","name":"กระบี่","region":"ภาคใต้","polygons":4748,"series":51,"area_rai":3079859,"bounds":[98.6198,7.1968,99.4157,8.6739],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",517810],["Te","ท่าแซะ",509829],["Tkt","ตะกั่วทุ่ง",236942],["Kbi","กระบี่",235979],["Pto","พะโต๊ะ",233643]],"fert":{"-":578939,"ต่ำ":1609410,"ปานกลาง":654568,"สูง":236942}},{"code":"kkn","name":"ขอนแก่น","region":"ภาคตะวันออกเฉียงเหนือ","polygons":3048,"series":59,"area_rai":6643334,"bounds":[101.7499,15.632,103.1843,17.0884],"top":[["Pu","ภูพาน",866237],["Bpi","บ้านไผ่",659636],["Ptc","ปักธงชัย",563130],["SC","พื้นที่ลาดชันเชิงซ้อน",524720],["Kg","คำบง",440465]],"fert":{"-":827131,"ต่ำ":5079060,"ปานกลาง":737142}},{"code":"kpt","name":"กำแพงเพชร","region":"ภาคเหนือ","polygons":2109,"series":34,"area_rai":5323803,"bounds":[99.0161,15.8582,100.0461,16.9135],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",1044975],["Kp","กำแพงเพชร",751352],["Skt","สุโขทัย",557571],["Khu","ขาณุ",485189],["Khk","คลองขลุง",412252]],"fert":{"-":1079718,"ต่ำ":2387004,"ปานกลาง":1857081}},{"code":"kri","name":"กาญจนบุรี","region":"ภาคกลาง","polygons":764,"series":53,"area_rai":12125601,"bounds":[98.1823,13.7258,99.8797,15.6604],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",6999093],["Kpg","เขาพลอง",1094149],["W","พื้นที่น้ำ",518779],["Ks","กำแพงแสน",459066],["Ws","วังสะพุง",456096]],"fert":{"-":7559100,"ต่ำ":1986156,"ปานกลาง":2305787,"สูง":274558}},{"code":"ksn","name":"กาฬสินธุ์","region":"ภาคตะวันออกเฉียงเหนือ","polygons":3112,"series":42,"area_rai":4312573,"bounds":[103.0974,16.1819,104.2403,17.102],"top":[["Ptc","ปักธงชัย",855462],["Pu","ภูพาน",662636],["SC","พื้นที่ลาดชันเชิงซ้อน",331314],["Lah","ละหานทราย",270345],["Ptc-Kg","หน่วยดินเชิงซ้อนชุดดินปักธงชัยและชุดดินคำบง",230875]],"fert":{"-":501890,"ต่ำ":3578815,"ปานกลาง":231868}},{"code":"lei","name":"เลย","region":"ภาคตะวันออกเฉียงเหนือ","polygons":5207,"series":46,"area_rai":6554818,"bounds":[100.8334,16.7533,102.1534,18.2196],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",3579482],["Kld","กลางดง",478334],["Ws","วังสะพุง",465202],["Ml","มวกเหล็ก",265386],["Nao","นาอ้อ",217389]],"fert":{"-":3626434,"ต่ำ":1052065,"ปานกลาง":1876319}},{"code":"lpg","name":"ลำปาง","region":"ภาคเหนือ","polygons":4515,"series":39,"area_rai":7810722,"bounds":[98.88,17.2064,100.1258,19.4178],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",4515384],["Mr","แม่ริม",557224],["Li","ลี้",530761],["Sp","สันป่าตอง",468129],["Ty","ท่ายาง",185613]],"fert":{"-":4562002,"ต่ำ":1598343,"ปานกลาง":1637915,"สูง":12462}},{"code":"lpn","name":"ลำพูน","region":"ภาคเหนือ","polygons":2095,"series":33,"area_rai":2801237,"bounds":[98.6707,17.4239,99.3203,18.71],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",1210181],["Mr","แม่ริม",245733],["Sp","สันป่าตอง",187176],["Sai","สันทราย",142719],["Ty","ท่ายาง",111160]],"fert":{"-":1258430,"ต่ำ":904684,"ปานกลาง":619031,"สูง":19092}},{"code":"lri","name":"ลพบุรี","region":"ภาคกลาง","polygons":331,"series":46,"area_rai":4063168,"bounds":[100.4197,14.6463,101.4061,15.7504],"top":[["Lb","ลพบุรี",804158],["SC","พื้นที่ลาดชันเชิงซ้อน",425490],["Cd","ชัยบาดาล",332865],["Tk","ตาคลี",313268],["Bm","บ้านหมี่",308824]],"fert":{"-":559094,"ต่ำ":383621,"ปานกลาง":1987190,"สูง":1133263}},{"code":"mdh","name":"มุกดาหาร","region":"ภาคตะวันออกเฉียงเหนือ","polygons":1725,"series":21,"area_rai":2558826,"bounds":[104.0708,16.1863,104.9799,16.8936],"top":[["Pu","ภูพาน",791449],["SC","พื้นที่ลาดชันเชิงซ้อน",501741],["Ptc","ปักธงชัย",495880],["Wk-RC","หน่วยดินเชิงซ้อนชุดดินวังน้ำเขียวและที่ดินหินพื้น*",310975],["St","สีทน",107308]],"fert":{"-":555126,"ต่ำ":1965714,"ปานกลาง":37986}},{"code":"mkm","name":"มหาสารคาม","region":"ภาคตะวันออกเฉียงเหนือ","polygons":4488,"series":36,"area_rai":3490458,"bounds":[102.8435,15.4054,103.4941,16.6438],"top":[["Msk","มหาสารคาม",791308],["Ub","อุบล",385537],["Re","ร้อยเอ็ด",326012],["Bpi","บ้านไผ่",299874],["Ndg","โนนแดง",298560]],"fert":{"-":65068,"ต่ำ":3148436,"ปานกลาง":276954}},{"code":"msn","name":"แม่ฮ่องสอน","region":"ภาคเหนือ","polygons":1473,"series":21,"area_rai":7992050,"bounds":[97.3439,17.6359,98.6517,19.8152],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",7655784],["Ws","วังสะพุง",59718],["AC","ตะกอนน้ำพาเชิงซ้อน",53646],["Mkn","แม่ขาน",35728],["Li","ลี้",25028]],"fert":{"-":7684828,"ต่ำ":89401,"ปานกลาง":217820}},{"code":"nan","name":"น่าน","region":"ภาคเหนือ","polygons":3256,"series":20,"area_rai":7600882,"bounds":[100.3364,18.0134,101.357,19.6342],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",6377214],["Mr","แม่ริม",217647],["Pae","แพร่",156296],["Na","น่าน",140150],["Ws","วังสะพุง",139213]],"fert":{"-":6413456,"ต่ำ":642593,"ปานกลาง":544833}},{"code":"nbl","name":"หนองบัวลำภู","region":"ภาคตะวันออกเฉียงเหนือ","polygons":1876,"series":31,"area_rai":2556318,"bounds":[101.9844,16.7713,102.6813,17.6788],"top":[["Kmr","เขมราฐ",806737],["SC","พื้นที่ลาดชันเชิงซ้อน",297163],["Cpa","ชุมแพ",295541],["Kg","คำบง",163512],["Nbd","หนองบัวแดง",147908]],"fert":{"-":369705,"ต่ำ":1538475,"ปานกลาง":648138}},{"code":"nki","name":"หนองคาย","region":"ภาคตะวันออกเฉียงเหนือ","polygons":1848,"series":49,"area_rai":2040534,"bounds":[102.0552,17.5922,103.4134,18.3041],"top":[["Pp","โพนพิสัย",873888],["Th","ธวัชบุรี",138763],["Nbn","หนองบุญนาก",128883],["SC","พื้นที่ลาดชันเชิงซ้อน",128277],["Ptk","พระทองคำ",114454]],"fert":{"-":209416,"ต่ำ":1617410,"ปานกลาง":213708}},{"code":"nma","name":"นครราชสีมา","region":"ภาคตะวันออกเฉียงเหนือ","polygons":4937,"series":86,"area_rai":12933380,"bounds":[101.1811,14.1201,103.0126,15.8078],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",1331255],["Pu","ภูพาน",625060],["Si","สีคิ้ว",580590],["Ct","จัตุรัส",509290],["Ci","โชคชัย",407091]],"fert":{"-":1771125,"ต่ำ":8173926,"ต่ำถึงปานกลาง":26701,"ปานกลาง":2801776,"สูง":159851}},{"code":"npn","name":"นครพนม","region":"ภาคตะวันออกเฉียงเหนือ","polygons":2173,"series":43,"area_rai":3495638,"bounds":[103.9817,16.787,104.8066,18.024],"top":[["Pp","โพนพิสัย",669947],["Ppk","ปลาปาก",540341],["Nn","นครพนม",315554],["Ptk","พระทองคำ",200450],["Tp","ธาตุพนม",184855]],"fert":{"-":198910,"ต่ำ":3013758,"ต่ำถึงปานกลาง":4780,"ปานกลาง":278190}},{"code":"npt","name":"นครปฐม","region":"ภาคกลาง","polygons":53,"series":14,"area_rai":1339558,"bounds":[99.8188,13.6484,100.3369,14.1789],"top":[["Ks","กำแพงแสน",389616],["Se","เสนา",189091],["Bn","บางเขน",186927],["Bl","บางเลน",170360],["Ay","ชุดดินอยุธยา",147338]],"fert":{"-":11478,"ปานกลาง":1261702,"สูง":66378}},{"code":"nrt","name":"นครศรีธรรมราช","region":"ภาคใต้","polygons":5135,"series":83,"area_rai":6173930,"bounds":[99.2342,7.837,100.3363,9.3261],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",1621458],["Ppn","ปากพนัง",587131],["Ll","ลำภูรา",311941],["Te","ท่าแซะ",257135],["Ptl","พัทลุง",245668]],"fert":{"-":1686684,"ต่ำ":2665604,"ปานกลาง":1592851,"สูง":228791}},{"code":"nsn","name":"นครสวรรค์","region":"ภาคเหนือ","polygons":1607,"series":72,"area_rai":5955813,"bounds":[99.0862,15.0527,100.8333,16.1915],"top":[["Lb","ลพบุรี",679612],["Skt","สุโขทัย",638618],["SC","พื้นที่ลาดชันเชิงซ้อน",489423],["Khu","ขาณุ",351017],["Cs","ชุมแสง",284906]],"fert":{"-":583595,"ต่ำ":2133536,"ปานกลาง":2310096,"สูง":928587}},{"code":"ntb","name":"นนทบุรี","region":"ภาคกลาง","polygons":32,"series":9,"area_rai":397848,"bounds":[100.2623,13.7888,100.5678,14.1403],"top":[["Bn","บางเขน",218443],["Tb","ธนบุรี",98850],["Se","เสนา",21694],["Bk","บางกอก",13154],["Cc","ฉะเชิงเทรา",12715]],"fert":{"-":3834,"ปานกลาง":394013}},{"code":"nwt","name":"นราธิวาส","region":"ภาคใต้","polygons":1811,"series":57,"area_rai":2717686,"bounds":[101.3712,5.7328,102.0927,6.6355],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",950605],["Tim","ท้ายเหมือง",219020],["Chl-Kkl","ฉลอง",190022],["Pga-Tim","พังงา",112372],["Ntn","นาทอน",107063]],"fert":{"-":973548,"ต่ำ":1404292,"ปานกลาง":252913,"สูง":86932}},{"code":"nyk","name":"นครนายก","region":"ภาคกลาง","polygons":77,"series":15,"area_rai":1337348,"bounds":[100.9134,13.961,101.5052,14.5128],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",395664],["Rs","รังสิต",393735],["Hk","หินกอง",215778],["Ok","องครักษ์",116238],["Ma","มหาโพธิ์",81708]],"fert":{"-":400032,"ต่ำ":291156,"ปานกลาง":646161}},{"code":"pbi","name":"เพชรบุรี","region":"ภาคกลาง","polygons":216,"series":34,"area_rai":3860028,"bounds":[99.0995,12.5616,100.1023,13.3435],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",2051794],["Ty","ท่ายาง",301566],["Ly","ลาดหญ้า",218264],["Bk","บางกอก",202609],["Pr","ปราณบุรี",184674]],"fert":{"-":2087581,"ต่ำ":701533,"ปานกลาง":938190,"สูง":132724}},{"code":"pbn","name":"เพชรบูรณ์","region":"ภาคเหนือ","polygons":4807,"series":53,"area_rai":7708378,"bounds":[100.6353,15.3196,101.7918,17.1781],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",3460590],["Cd","ชัยบาดาล",370677],["Kak","แก่งคอย",343987],["Cl","เฉลียงลับ",334529],["Pe","เพชรบูรณ์",326004]],"fert":{"-":3464220,"ต่ำ":904586,"ปานกลาง":3320986,"สูง":18586}},{"code":"pct","name":"พิจิตร","region":"ภาคเหนือ","polygons":746,"series":26,"area_rai":2700160,"bounds":[99.9834,15.9239,100.7991,16.6477],"top":[["Skt","สุโขทัย",476921],["Kp","กำแพงเพชร",341050],["Tph","ตะพานหิน",334917],["Brk","บางระกำ",233243],["Plo","โพทะเล",186596]],"fert":{"-":27776,"ต่ำ":673056,"ปานกลาง":1999327}},{"code":"pkn","name":"ประจวบคีรีขันธ์","region":"ภาคกลาง","polygons":392,"series":66,"area_rai":4010983,"bounds":[99.147,10.9556,100.0199,12.645],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",1612440],["Pr","ปราณบุรี",428239],["Ty","ท่ายาง",227820],["Ly","ลาดหญ้า",222840],["Pto","พะโต๊ะ",174452]],"fert":{"-":1714288,"ต่ำ":1818992,"ปานกลาง":443662,"สูง":34041}},{"code":"pkt","name":"ภูเก็ต","region":"ภาคใต้","polygons":1051,"series":32,"area_rai":343074,"bounds":[98.2582,7.4785,98.4717,8.2002],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",104376],["Pga","พังงา",26602],["Chl","ฉลอง",24990],["Tkt","ตะกั่วทุ่ง",24516],["Ntn","นาทอน",24186]],"fert":{"-":172828,"ต่ำ":143254,"ปานกลาง":2476,"สูง":24516}},{"code":"plg","name":"พัทลุง","region":"ภาคใต้","polygons":2264,"series":59,"area_rai":2413927,"bounds":[99.7324,7.0903,100.4277,7.8976],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",484850],["W","พื้นที่น้ำ",303798],["Ko","โคกเคียน",191076],["Ptl","พัทลุง",180497],["Ll","ลำภูรา",149684]],"fert":{"-":798221,"ต่ำ":1253090,"ปานกลาง":360413,"สูง":2203}},{"code":"plk","name":"พิษณุโลก","region":"ภาคเหนือ","polygons":2695,"series":65,"area_rai":6622990,"bounds":[99.8534,16.3205,101.11,17.743],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",2303489],["Pu","ภูพาน",482609],["Psl","พิษณุโลก",337084],["Tph","ตะพานหิน",303031],["Kp","กำแพงเพชร",274238]],"fert":{"-":2380414,"ต่ำ":2448513,"ปานกลาง":1794062}},{"code":"pna","name":"พังงา","region":"ภาคใต้","polygons":3152,"series":44,"area_rai":3435935,"bounds":[97.6195,7.7449,98.7075,9.4953],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",1262966],["W","พื้นที่น้ำ",937271],["Tkt","ตะกั่วทุ่ง",332762],["Pac","ปากจั่น",140203],["Ntn","นาทอน",114970]],"fert":{"-":2239770,"ต่ำ":572678,"ปานกลาง":290725,"สูง":332762}},{"code":"pre","name":"แพร่","region":"ภาคเหนือ","polygons":3318,"series":31,"area_rai":4053835,"bounds":[99.3673,17.6857,100.5511,18.8344],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",2469573],["Ws","วังสะพุง",302212],["Li","ลี้",242318],["Pae","แพร่",225220],["Ml","มวกเหล็ก",182674]],"fert":{"-":2482250,"ต่ำ":564117,"ปานกลาง":1007468}},{"code":"pri","name":"ปราจีนบุรี","region":"ภาคตะวันออก","polygons":211,"series":43,"area_rai":3136957,"bounds":[101.1372,13.5824,102.1067,14.4627],"top":[["Kb","กบินทร์บุรี",653334],["Wk-RC","หน่วยดินเชิงซ้อนชุดดินวังน้ำเขียวและที่ดินหินพื้นโผล่",585988],["Ptc","ปักธงชัย",395507],["Rs","รังสิต",273139],["SC","พื้นที่ลาดชันเชิงซ้อน",254174]],"fert":{"-":262107,"ต่ำ":2326122,"ปานกลาง":548727}},{"code":"ptm","name":"ปทุมธานี","region":"ภาคกลาง","polygons":35,"series":13,"area_rai":950734,"bounds":[100.3319,13.9169,100.9517,14.2755],"top":[["Rs","รังสิต",382958],["Ay","ชุดดินอยุธยา",184428],["Tan","ธัญบุรี",147156],["Cc","ฉะเชิงเทรา",103625],["Se","เสนา",37043]],"fert":{"-":4853,"ปานกลาง":945881}},{"code":"ptn","name":"ปัตตานี","region":"ภาคใต้","polygons":2052,"series":53,"area_rai":1234404,"bounds":[101.0188,6.5498,101.7247,6.9529],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",126335],["Bh","บ้านทอน",112790],["Ptl","พัทลุง",101886],["Kh","คอหงษ์",92934],["Ra","ระแงะ",63625]],"fert":{"-":168891,"ต่ำ":871995,"ปานกลาง":157172,"สูง":36347}},{"code":"pyo","name":"พะเยา","region":"ภาคเหนือ","polygons":1996,"series":27,"area_rai":3868904,"bounds":[99.6827,18.8054,100.6291,19.736],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",2154470],["Skt","สุโขทัย",273344],["Lp","ลำปาง",267007],["Ph","พาน",251901],["Mt","แม่แตง",173956]],"fert":{"-":2207070,"ต่ำ":1296957,"ปานกลาง":364877}},{"code":"rbr","name":"ราชบุรี","region":"ภาคกลาง","polygons":325,"series":44,"area_rai":3246034,"bounds":[99.1646,13.149,100.0679,13.962],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",1032187],["Ty","ท่ายาง",262124],["Kpg","เขาพลอง",219696],["Cbg","จอมบึง",142388],["Dn","ดำเนินสะดวก",134653]],"fert":{"-":1079880,"ต่ำ":924879,"ปานกลาง":1012892,"สูง":228382}},{"code":"ret","name":"ร้อยเอ็ด","region":"ภาคตะวันออกเฉียงเหนือ","polygons":2120,"series":52,"area_rai":4891920,"bounds":[103.2715,15.4051,104.3521,16.4731],"top":[["Msk","มหาสารคาม",750478],["Ndg","โนนแดง",485350],["Ptc","ปักธงชัย",426314],["Cni","ชำนิ",410128],["Re","ร้อยเอ็ด",349200]],"fert":{"-":103555,"ต่ำ":4368132,"ต่ำถึงปานกลาง":25805,"ปานกลาง":394429}},{"code":"rng","name":"ระนอง","region":"ภาคใต้","polygons":1470,"series":19,"area_rai":2016653,"bounds":[98.3261,9.3049,98.9647,10.7888],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",1392098],["Tkt","ตะกั่วทุ่ง",203631],["Pac","ปากจั่น",125382],["Ntn","นาทอน",98479],["W","พื้นที่น้ำ",45915]],"fert":{"-":1446672,"ต่ำ":189358,"ปานกลาง":176993,"สูง":203631}},{"code":"ryg","name":"ระยอง","region":"ภาคตะวันออก","polygons":348,"series":57,"area_rai":2284584,"bounds":[100.9845,12.5834,101.8305,13.1635],"top":[["Bcg","บ้านฉาง",365398],["Mb","มาบบอน",328588],["Te","ท่าแซะ",274512],["SC","พื้นที่ลาดชันเชิงซ้อน",255896],["Kc","คลองซาก",147312]],"fert":{"-":332981,"ต่ำ":1700783,"ปานกลาง":224751,"สูง":26069}},{"code":"sbr","name":"สิงห์บุรี","region":"ภาคกลาง","polygons":32,"series":7,"area_rai":510908,"bounds":[100.1814,14.7187,100.4882,15.1199],"top":[["Sin","สิงห์บุรี",192098],["Cn","ชัยนาท",69205],["Sa","สรรพยา",66979],["Cm","เชียงใหม่",65043],["Np","นครปฐม",63848]],"fert":{"-":7312,"ปานกลาง":503596}},{"code":"ska","name":"สงขลา","region":"ภาคใต้","polygons":3758,"series":67,"area_rai":4838672,"bounds":[100.0547,6.2893,101.1081,7.9387],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",1138728],["W","พื้นที่น้ำ",381824],["Pto","พะโต๊ะ",337301],["Ran","ระโนด",300826],["Kh","คอหงษ์",234438]],"fert":{"-":1538082,"ต่ำ":2683553,"ปานกลาง":617003,"สูง":34}},{"code":"skm","name":"สมุทรสงคราม","region":"ภาคกลาง","polygons":20,"series":8,"area_rai":258302,"bounds":[99.852,13.2417,100.0796,13.5155],"top":[["Sso","สมุทรสงคราม",91506],["AQ","พื้นที่เลี้ยงสัตว์น้ำ",86078],["Tb","ธนบุรี",31958],["Dn","ดำเนินสะดวก",20676],["SALT FARM","นาเกลือ",14528]],"fert":{"-":104313,"ปานกลาง":40020,"สูง":113969}},{"code":"skn","name":"สมุทรสาคร","region":"ภาคกลาง","polygons":20,"series":8,"area_rai":541735,"bounds":[100.0278,13.4242,100.4194,13.7224],"top":[["Bk","บางกอก",173537],["AQ","พื้นที่เลี้ยงสัตว์น้ำ",147193],["Dn","ดำเนินสะดวก",80164],["Tc","ท่าจีน",65105],["Sso","สมุทรสงคราม",32431]],"fert":{"-":159974,"ปานกลาง":204061,"สูง":177700}},{"code":"sko","name":"สระแก้ว","region":"ภาคตะวันออก","polygons":356,"series":44,"area_rai":4259318,"bounds":[101.8738,13.2366,102.9409,14.1961],"top":[["Ptc","ปักธงชัย",757083],["SC","พื้นที่ลาดชันเชิงซ้อน",493245],["Kb","กบินทร์บุรี",378226],["Kld","กลางดง",295264],["Bka","บางคล้า",287050]],"fert":{"-":575390,"ต่ำ":2547434,"ปานกลาง":1026334,"สูง":110159}},{"code":"smp","name":"สมุทรปราการ","region":"ภาคกลาง","polygons":26,"series":8,"area_rai":604421,"bounds":[100.4445,13.4781,100.9627,13.7192],"top":[["Bk","บางกอก",290354],["Sm","สมุทรปราการ",85338],["AQ","พื้นที่เลี้ยงสัตว์น้ำ",75377],["Bp","บางน้ำเปรี้ยว",67586],["Bpg","บางปะกง",37974]],"fert":{"-":95740,"ปานกลาง":358138,"สูง":150544}},{"code":"sni","name":"สุราษฎร์ธานี","region":"ภาคใต้","polygons":6291,"series":75,"area_rai":8178506,"bounds":[98.4424,8.3006,100.0906,9.804],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",2868645],["Te","ท่าแซะ",475431],["Km","คลองท่อม",356486],["Kh","คอหงษ์",349363],["Fd","ฝั่งแดง",341597]],"fert":{"-":3061749,"ต่ำ":4094874,"ปานกลาง":839912,"สูง":181971}},{"code":"snk","name":"สกลนคร","region":"ภาคตะวันออกเฉียงเหนือ","polygons":2723,"series":40,"area_rai":5953215,"bounds":[103.2512,16.7725,104.4353,18.0891],"top":[["Pp","โพนพิสัย",1086670],["Ppk","ปลาปาก",955829],["SC","พื้นที่ลาดชันเชิงซ้อน",571459],["Ptc","ปักธงชัย",494446],["Pu","ภูพาน",388622]],"fert":{"-":796006,"ต่ำ":5107615,"ปานกลาง":49593}},{"code":"spb","name":"สุพรรณบุรี","region":"ภาคกลาง","polygons":208,"series":39,"area_rai":3381065,"bounds":[99.2811,14.061,100.2811,15.0818],"top":[["Db","เดิมบาง",441022],["SC","พื้นที่ลาดชันเชิงซ้อน",410795],["Cn","ชัยนาท",361885],["Ay","ชุดดินอยุธยา",311211],["Se","เสนา",286528]],"fert":{"-":446977,"ต่ำ":717806,"ปานกลาง":2130555,"สูง":85727}},{"code":"sri","name":"สระบุรี","region":"ภาคกลาง","polygons":265,"series":44,"area_rai":2179301,"bounds":[100.5752,14.2437,101.4543,15.0742],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",539476],["Tr","ท่าเรือ",228497],["Lb","ลพบุรี",202223],["Hk","หินกอง",132505],["Ml","มวกเหล็ก",131050]],"fert":{"-":598132,"ต่ำ":201365,"ปานกลาง":1104108,"สูง":275697}},{"code":"srn","name":"สุรินทร์","region":"ภาคตะวันออกเฉียงเหนือ","polygons":1255,"series":39,"area_rai":5504022,"bounds":[103.0892,14.327,104.0922,15.483],"top":[["Ndg","โนนแดง",904940],["Cni","ชำนิ",874355],["Ptk-Ndg","หน่วยดินเชิงซ้อนชุดดินพระทองคำและชุดดินโนนแดง",463975],["Sik","ศีขรภูมิ",326791],["Msk","มหาสารคาม",319553]],"fert":{"-":82557,"ต่ำ":4963785,"ต่ำถึงปานกลาง":94634,"ปานกลาง":363047}},{"code":"ssk","name":"ศรีสะเกษ","region":"ภาคตะวันออกเฉียงเหนือ","polygons":2213,"series":40,"area_rai":5542848,"bounds":[103.9021,14.342,104.9086,15.5689],"top":[["Re","ร้อยเอ็ด",1408792],["Ndg","โนนแดง",607714],["Wk-RC","หน่วยดินเชิงซ้อนชุดดินวังน้ำเขียวและที่ดินหินพื้น*",333072],["Ptk","พระทองคำ",267444],["Pho","พล",248171]],"fert":{"-":219661,"ต่ำ":5141137,"ต่ำถึงปานกลาง":104144,"ปานกลาง":77905}},{"code":"sti","name":"สุโขทัย","region":"ภาคเหนือ","polygons":2380,"series":40,"area_rai":4168011,"bounds":[99.3119,16.6831,100.1116,17.8217],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",1243343],["Kp","กำแพงเพชร",786188],["Psl","พิษณุโลก",379012],["Skt","สุโขทัย",310520],["Sp","สันป่าตอง",283127]],"fert":{"-":1266218,"ต่ำ":781031,"ปานกลาง":2120762}},{"code":"stn","name":"สตูล","region":"ภาคใต้","polygons":2372,"series":49,"area_rai":1865640,"bounds":[99.1539,6.4227,100.2204,7.198],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",593902],["Tkt","ตะกั่วทุ่ง",262327],["Kkt","เขาขาด",164317],["W","พื้นที่น้ำ",139246],["I","",121348]],"fert":{"-":856640,"ต่ำ":603684,"ปานกลาง":142989,"สูง":262327}},{"code":"tak","name":"ตาก","region":"ภาคเหนือ","polygons":2757,"series":43,"area_rai":10823121,"bounds":[97.7426,15.1803,99.4686,17.8682],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",8138394],["Ps","ภูสะนา",302540],["Mt","แม่แตง",277098],["Ppr","พบพระ",237090],["Tas-RC","ทับเสลา",209870]],"fert":{"-":8323858,"ต่ำ":1441743,"ปานกลาง":1044525,"สูง":12996}},{"code":"trg","name":"ตรัง","region":"ภาคใต้","polygons":3869,"series":66,"area_rai":2957571,"bounds":[99.2326,6.9725,99.9593,8.0129],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",715932],["Tkt","ตะกั่วทุ่ง",256266],["Ll","ลำภูรา",247561],["Pkm","ปากคม",199490],["Pto","พะโต๊ะ",171115]],"fert":{"-":802423,"ต่ำ":1522362,"ปานกลาง":376521,"สูง":256266}},{"code":"trt","name":"ตราด","region":"ภาคตะวันออก","polygons":212,"series":38,"area_rai":1777300,"bounds":[102.2444,11.5617,102.9149,12.7574],"top":[["Kc","คลองซาก",514233],["SC","พื้นที่ลาดชันเชิงซ้อน",498225],["Tkt","ตะกั่วทุ่ง",92386],["Te","ท่าแซะ",78774],["Mu","มูโน๊ะ",75024]],"fert":{"-":543255,"ต่ำ":458218,"ปานกลาง":683441,"สูง":92386}},{"code":"ubn","name":"อุบลราชธานี","region":"ภาคตะวันออกเฉียงเหนือ","polygons":3429,"series":51,"area_rai":9670853,"bounds":[104.3722,14.209,105.637,16.098],"top":[["Kmr","เขมราฐ",1072930],["F","พื้นที่ป่าไม้",897554],["Pu","ภูพาน",686202],["Msk","มหาสารคาม",614538],["Smi","ศรีเมืองใหม่",545904]],"fert":{"-":1279289,"ต่ำ":8120129,"ต่ำถึงปานกลาง":21178,"ปานกลาง":250258}},{"code":"udn","name":"อุดรธานี","region":"ภาคตะวันออกเฉียงเหนือ","polygons":2487,"series":55,"area_rai":6896392,"bounds":[102.0171,16.8016,103.6671,18.0861],"top":[["Pp","โพนพิสัย",1992489],["Ptc","ปักธงชัย",1067288],["Pu","ภูพาน",819222],["SC","พื้นที่ลาดชันเชิงซ้อน",655858],["Nbn","หนองบุญนาก",252554]],"fert":{"-":776437,"ต่ำ":5742119,"ปานกลาง":377836}},{"code":"uti","name":"อุทัยธานี","region":"ภาคเหนือ","polygons":1541,"series":37,"area_rai":4158595,"bounds":[98.9844,14.9378,100.1068,15.7982],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",1956011],["Uti","อุทัย",543713],["Kpg","เขาพลอง",321855],["Nch","หนองฉาง",255908],["Tht","ทัพทัน",233397]],"fert":{"-":1982778,"ต่ำ":1748344,"ปานกลาง":381225,"สูง":46247}},{"code":"utt","name":"อุตรดิตถ์","region":"ภาคเหนือ","polygons":3100,"series":54,"area_rai":4920868,"bounds":[99.8947,17.1375,101.1926,18.3814],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",2709066],["Tph","ตะพานหิน",204081],["Png","โพนงาม",196271],["W","พื้นที่น้ำ",193952],["Pae","แพร่",145138]],"fert":{"-":2906902,"ต่ำ":927827,"ปานกลาง":1086139}},{"code":"yla","name":"ยะลา","region":"ภาคใต้","polygons":1010,"series":33,"area_rai":2794915,"bounds":[100.8345,5.6127,101.6087,6.6838],"top":[["SC","พื้นที่ลาดชันเชิงซ้อน",1977917],["Pto","พะโต๊ะ",136799],["Te","ท่าแซะ",92278],["Ko","โคกเคียน",83913],["Knk","คลองนกกระทุง",71890]],"fert":{"-":2021966,"ต่ำ":658009,"ปานกลาง":114940}},{"code":"yst","name":"ยโสธร","region":"ภาคตะวันออกเฉียงเหนือ","polygons":1986,"series":37,"area_rai":2562112,"bounds":[103.9974,15.289,104.8237,16.3472],"top":[["Pu","ภูพาน",359147],["Msk","มหาสารคาม",317716],["Cni","ชำนิ",177711],["Pho","พล",163171],["Ndg","โนนแดง",137255]],"fert":{"-":97402,"ต่ำ":2261153,"ต่ำถึงปานกลาง":25712,"ปานกลาง":177845}}]};
+const IDXM=Object.fromEntries(IDX.map(([c,th,h])=>[c,{th,href:h}]));
+const $=id=>document.getElementById(id);
+const baseCode=v=>String(v||"").trim().split(/[-\s,]/)[0];
+const RATE={1:"ไม่แนะนำ",2:"ปรับปรุงดินก่อน",3:"เหมาะสม"};
+$("sIdx").textContent=IDX.length; $("sDeep").textContent=SOIL.length;
+
+// gallery + dialog
+$("gallery").innerHTML=POSTERS.map(([f,n,s])=>`<button data-f="${f}" data-n="${n}" aria-label="ขยายปฏิทิน${n}"><img src="img/${f}.jpg" alt="ปฏิทินปุ๋ยและการตรวจดิน ${n}" loading="lazy"><span>${n}<small>${s}</small></span></button>`).join("");
+const dlg=$("dlg");
+$("gallery").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;$("dlgT").textContent="ปฏิทินปุ๋ยและการตรวจดิน · "+b.dataset.n;$("dlgImg").src=`img/${b.dataset.f}.jpg`;$("dlgImg").alt=$("dlgT").textContent;dlg.showModal();});
+$("dlgX").onclick=()=>dlg.close(); dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close();});
+
+// ===== real-data soil map (77 provinces, LDD 1:25,000) =====
+const fmt=n=>Math.round(n).toLocaleString("th-TH");
+$("sRai").textContent=(NAT.total_rai/1e6).toFixed(1);
+$("sPoly").textContent=fmt(NAT.polygons);
+const NAMEFIX={};NAT.top_series.forEach(r=>{if(r[1])NAMEFIX[r[0]]=r[1];});
+const nameOf=(raw,p)=>(p&&p.name_th)||IDXM[baseCode(raw)]?.th||NAMEFIX[raw]||raw;
+const FCOL={"สูง":"#3FB68B","ปานกลาง":"#E0A82E","ต่ำ":"#D9644A","ต่ำถึงปานกลาง":"#C9853A","-":"#5B6B82"};
+function colorFor(code){if(code==="SC")return"#4b5a6e";if(code==="W")return"#2d6fb3";let h=7;for(const ch of code)h=(h*131+ch.charCodeAt(0)*17)%3600;return `hsl(${(h*0.1*137.5)%360},${55+(h%3)*10}%,${44+(h%4)*6}%)`;}
+
+function showSeries(raw,p){
+  const c=baseCode(raw), s=SOIL.find(x=>x.code===c), ix=IDXM[c], box=$("adv");
+  const real=p?`<div class="card" style="background:var(--bg);padding:8px 10px;margin-top:8px"><p class="note" style="margin:0 0 4px">ข้อมูลแผนที่ กพด. (${p.prov||""})</p><dl style="margin:0">
+    <dt>พื้นที่</dt><dd>${fmt(p.area_rai)} ไร่</dd><dt>กลุ่มชุดดิน</dt><dd>${p.group??"-"}</dd><dt>ความอุดมสมบูรณ์</dt><dd>${p.fertility??"-"}</dd><dt>pH ดินบน</dt><dd>${p.ph_top??"-"}</dd><dt>เนื้อดินบน</dt><dd>${p.texture??"-"}</dd></dl></div>`:"";
+  if(s){
+    const crops=Object.entries(CROPS).sort((a,b)=>(s.rate[b[0]]||1)-(s.rate[a[0]]||1));
+    box.innerHTML=`<h3>ชุดดิน${s.th} <span class="code">${raw}</span></h3>${real}
+     <dl><dt>ภูมิสัณฐาน</dt><dd>${s.landform}</dd><dt>การระบายน้ำ</dt><dd>${s.drain}</dd><dt>pH (บัตร)</dt><dd>${s.ph}</dd><dt>ข้อจำกัด</dt><dd>${s.problems}</dd>${s.suit?`<dt>เหมาะกับ (บัตร)</dt><dd>${s.suit}</dd>`:""}<dt>การจัดการ</dt><dd>${s.manage}</dd></dl>
+     <div class="crops">${crops.map(([k,n])=>{const r=s.rate[k]||1;return `<div class="crop r${r}"><b>${n}</b>${RATE[r]}</div>`}).join("")}</div>
+     <p class="note" style="margin-top:6px">ระดับความเหมาะสมของพืชเป็นค่าตัวอย่าง ไม่ใช่ค่าทางการ</p>
+     ${crops.filter(([k])=>(s.rate[k]||1)>=2).slice(0,3).map(([k,n])=>`<p style="font-size:.8rem;margin-top:4px"><b>${n}</b> — ${FERT[k]}</p>`).join("")}
+     <a href="${s.pdf}" target="_blank" rel="noopener" style="font-size:.8rem">บัตรชุดดินต้นฉบับ (PDF)</a>`;
+  } else if(ix){
+    box.innerHTML=`<h3>ชุดดิน${ix.th} <span class="code">${raw}</span></h3>${real}<p class="note" style="margin-top:6px">ยังไม่มีสรุปเชิงลึกในระบบ เปิดบัตรชุดดินของกรมพัฒนาที่ดินเพื่อดูสมบัติดินและการจัดการ</p><a href="${ix.href}" target="_blank" rel="noopener" style="font-size:.82rem">บัตรชุดดิน ${c} (PDF)</a>`;
+  } else {
+    box.innerHTML=`<h3>${nameOf(raw,p)} <span class="code">${raw}</span></h3>${real}<p class="note" style="margin-top:6px">${raw==="SC"?"พื้นที่ลาดชันเชิงซ้อน (ความชันเกิน 35%) ไม่จำแนกชุดดิน เหมาะเป็นป่าไม้และพื้นที่อนุรักษ์":raw==="W"?"พื้นที่แหล่งน้ำ":"หน่วยเชิงซ้อนหรือหน่วยดินย่อย ไม่มีบัตรชุดดินเดี่ยว"}</p>`;
+  }
+}
+
+let map,layer,cache={},curCode=null;
+const sel=$("prov");
+const REG={};NAT.provs.forEach(p=>(REG[p.region]=REG[p.region]||[]).push(p));
+sel.innerHTML=`<option value="__nat">ภาพรวมประเทศ (ความอุดมสมบูรณ์)</option>`+Object.entries(REG).map(([r,ps])=>`<optgroup label="${r}">${ps.sort((a,b)=>a.name.localeCompare(b.name,"th")).map(p=>`<option value="${p.code}">${p.name}</option>`).join("")}</optgroup>`).join("");
+
+async function getJSON(u){if(cache[u])return cache[u];const r=await fetch(u);if(!r.ok)throw new Error(r.status);return cache[u]=await r.json();}
+
+function legendFrom(rows,title){
+  $("legT").textContent=title;
+  $("leg").innerHTML=rows.map(([c,a,name,deep])=>`<div data-c="${c}" tabindex="0" role="button"><i style="background:${FCOL[c]||colorFor(c)}"></i><span>${name}${name.includes(c)?"":` <code>${c}</code>`}${deep?' <span style="color:var(--teal)">●</span>':""}</span><em>${fmt(a)} ไร่</em></div>`).join("");
+}
+
+let baseTile=null, showBase=false;
+async function loadProv(code){
+  curCode=code; $("adv").innerHTML='<p class="note">กำลังโหลดแผนที่…</p>';
+  try{
+    const url=code==="__nat"?"geojson/national_fertility.json":`geojson/sr_${code}.json`;
+    const g=await getJSON(url);
+    if(curCode!==code)return;
+    if(layer)map.removeLayer(layer);
+    const fOp=showBase?0.68:0.85;
+    if(code==="__nat"){
+      layer=L.geoJSON(g,{style:f=>({color:FCOL[f.properties.fertility]||"#5B6B82",weight:0,fillColor:FCOL[f.properties.fertility]||"#5B6B82",fillOpacity:fOp}),
+        onEachFeature:(f,l)=>{const p=NAT.provs.find(x=>x.code===f.properties.p);l.bindTooltip(`${p?p.name:""} · ความอุดมสมบูรณ์ ${f.properties.fertility}`,{sticky:true});l.on("click",()=>{sel.value=f.properties.p;loadProv(f.properties.p);});}}).addTo(map);
+      map.fitBounds([[5.6,97.3],[20.5,105.7]]);
+      legendFrom(Object.entries(NAT.fertility).map(([k,v])=>[k,v,k==="-"?"ไม่จำแนก (ลาดชัน/น้ำ)":"ความอุดมสมบูรณ์"+k,false]),"ความอุดมสมบูรณ์ของดินทั้งประเทศ");
+      $("pstat").textContent=`77 จังหวัด · ${fmt(NAT.total_rai)} ไร่ · ${fmt(NAT.polygons)} รูปปิด · คลิกพื้นที่เพื่อเปิดจังหวัด`;
+      $("adv").innerHTML='<p class="note">ภาพรวมประเทศแสดงความอุดมสมบูรณ์ของดินบน (จากฟิลด์ fertility ของ กพด.) คลิกจังหวัดบนแผนที่หรือเลือกจากรายการเพื่อดูรายชุดดิน</p>';
+      $("leg").querySelectorAll("[data-c]").forEach(d=>d.onclick=null);
+      return;
+    }
+    const P=NAT.provs.find(x=>x.code===code);
+    layer=L.geoJSON(g,{style:f=>({color:"#0A1424",weight:.4,fillColor:colorFor(baseCode(f.properties.s)),fillOpacity:fOp}),
+      onEachFeature:(f,l)=>{const p=f.properties;p.prov=P.name;l.bindTooltip(`${nameOf(p.s,p)} (${p.s}) · ${fmt(p.area_rai)} ไร่ · อุดมสมบูรณ์${p.fertility||"-"}`,{sticky:true});
+        l.on("click",()=>showSeries(p.s,p));l.on("mouseover",()=>l.setStyle({weight:2,color:"#E0A82E"}));l.on("mouseout",()=>layer.resetStyle(l));}}).addTo(map);
+    const lb=layer.getBounds(); if(lb&&lb.isValid())map.fitBounds(lb);
+    const rows=g.features.map(f=>[f.properties.s,f.properties.area_rai,nameOf(f.properties.s,f.properties),!!SOIL.find(x=>x.code===baseCode(f.properties.s))]).sort((a,b)=>b[1]-a[1]);
+    legendFrom(rows,`ชุดดินใน${P.name} (${rows.length} หน่วย เรียงตามพื้นที่)`);
+    $("leg").querySelectorAll("[data-c]").forEach(d=>{const go=()=>{const f=g.features.find(x=>x.properties.s===d.dataset.c);showSeries(d.dataset.c,f&&f.properties);layer.eachLayer(l=>{if(l.feature.properties.s===d.dataset.c){l.setStyle({weight:2.5,color:"#E0A82E"});const b=l.getBounds&&l.getBounds();if(b&&b.isValid())map.fitBounds(b,{maxZoom:11});}else layer.resetStyle(l);});};d.onclick=go;d.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}};});
+    $("pstat").textContent=`${P.region} · ${fmt(P.area_rai)} ไร่ · ${P.series} ชุดดิน · ${fmt(P.polygons)} รูปปิด (ต้นฉบับ)`;
+    const top=g.features.slice().sort((a,b)=>b.properties.area_rai-a.properties.area_rai).find(f=>!["SC","W"].includes(f.properties.s));
+    if(top)showSeries(top.properties.s,top.properties);
+  }catch(e){
+    const hint=location.protocol==="file:"?" — กรุณาเปิดผ่าน HTTP server (เช่น npm run dev หรือ deploy บน Vercel) แทนการเปิดไฟล์ตรง":"";
+    $("adv").innerHTML=`<p class="note">โหลดแผนที่ไม่ได้ (${e.message}${hint})</p>`;
+  }
+}
+
+if(window.L){
+  $("map").innerHTML="";
+  map=L.map("map",{zoomControl:true,attributionControl:true,preferCanvas:true});
+  map.attributionControl.setPrefix("").addAttribution("แผนที่ชุดดิน © กรมพัฒนาที่ดิน (CC BY-NC-ND)");
+  baseTile=L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",{maxZoom:18,attribution:"© OpenStreetMap · CARTO"});
+  $("baseBtn").onclick=()=>{
+    showBase=!showBase;
+    $("baseBtn").setAttribute("aria-pressed",String(showBase));
+    $("baseBtn").textContent=showBase?"ปิดแผนที่พื้นหลัง":"เปิดแผนที่พื้นหลัง (OSM)";
+    if(showBase)baseTile.addTo(map); else map.removeLayer(baseTile);
+    if(layer)layer.setStyle({fillOpacity:showBase?0.68:0.85});
+  };
+  sel.onchange=()=>loadProv(sel.value);
+  sel.value="nma"; loadProv("nma");
+} else { $("map").innerHTML='<p style="padding:20px">โหลดไลบรารีแผนที่ไม่ได้ (ตรวจสอบการเชื่อมต่ออินเทอร์เน็ต)</p>'; }
+
+// ===== 346 soil series searchable index =====
+$("idxCount").textContent=IDX.length;
+function renderIdx(q){
+  const term=(q||"").trim().toLowerCase();
+  const matched=term?IDX.filter(([c,th])=>c.toLowerCase().includes(term)||th.toLowerCase().includes(term)):IDX.slice(0,24);
+  $("idxStat").textContent=term?`พบ ${matched.length} จาก ${IDX.length} ชุดดิน`:`แสดง 24 จาก ${IDX.length} ชุดดิน (พิมพ์เพื่อค้นหาทั้งหมด)`;
+  $("idxList").innerHTML=matched.length?matched.map(([c,th,h])=>`<a class="idx-item" href="${h}" target="_blank" rel="noopener"><span>${th}</span><code>${c}</code></a>`).join(""):`<p class="note">ไม่พบชุดดินที่ตรงกับ "${term.replace(/[<>&"]/g,"")}"</p>`;
+}
+renderIdx("");
+$("idxQ").addEventListener("input",e=>renderIdx(e.target.value));
+
+// ===== national results =====
+function bars(el,rows,colorFn){const max=Math.max(...rows.map(r=>r[1]));$(el).innerHTML=rows.map(([k,v,lab])=>`<div><span>${lab||k}</span><i style="width:${(v/max*100).toFixed(1)}%;background:${colorFn(k)}"></i><em>${(v/NAT.total_rai*100).toFixed(1)}%</em></div>`).join("");}
+bars("fertBars",Object.entries(NAT.fertility).filter(([k,v])=>v>1e6).map(([k,v])=>[k,v,k==="-"?"ไม่จำแนก":k]),k=>FCOL[k]||"#5B6B82");
+bars("regBars",Object.entries(NAT.regions).map(([k,v])=>[k,v,k.replace("ภาค","")]),()=>"var(--teal)");
+bars("grpBars",NAT.groups.slice(0,8).map(([g,v])=>[g,v,g==="62"?"62 ลาดชันเชิงซ้อน":g==="SC"?"SC ลาดชันเชิงซ้อน":g==="W"?"W พื้นที่น้ำ":"กลุ่ม "+g]),()=>"var(--gold)");
+const tmax=NAT.top_series[0][2];
+$("sumTbl").innerHTML="<tr><th>#</th><th>ชุดดิน</th><th>รหัส</th><th>กลุ่ม</th><th style='text-align:right'>พื้นที่ (ไร่)</th><th style='text-align:right'>%</th><th style='text-align:right'>จังหวัด</th></tr>"+
+  NAT.top_series.slice(0,25).map((r,i)=>`<tr><td class="n">${i+1}</td><td>${nameOf(r[0])}</td><td><code>${r[0]}</code></td><td>${r[5]}</td><td class="n">${fmt(r[2])}</td><td class="n">${r[3].toFixed(2)}</td><td class="n">${r[4]}</td></tr>`).join("");
+let psort={k:"area_rai",d:-1};
+function provTable(){
+  const ps=NAT.provs.slice().sort((a,b)=>{const x=a[psort.k],y=b[psort.k];return (typeof x==="string"?x.localeCompare(y,"th"):x-y)*psort.d;});
+  const H=[["name","จังหวัด"],["region","ภาค"],["area_rai","พื้นที่ (ไร่)"],["series","ชุดดิน"],["polygons","รูปปิด"]];
+  $("provTbl").innerHTML="<tr>"+H.map(([k,t])=>`<th data-k="${k}"${k==="name"||k==="region"?"":" style='text-align:right'"}>${t}${psort.k===k?(psort.d>0?" ▲":" ▼"):""}</th>`).join("")+"<th>ชุดดินเด่น</th></tr>"+
+    ps.map(p=>{const t=p.top.find(x=>!["SC","W"].includes(x[0]))||p.top[0]||["",""];return `<tr data-p="${p.code}"><td>${p.name}</td><td>${p.region.replace("ภาค","")}</td><td class="n">${fmt(p.area_rai)}</td><td class="n">${p.series}</td><td class="n">${fmt(p.polygons)}</td><td>${t[1]||nameOf(t[0])} <code>${t[0]}</code></td></tr>`}).join("");
+  $("provTbl").querySelectorAll("th[data-k]").forEach(th=>th.onclick=()=>{psort={k:th.dataset.k,d:psort.k===th.dataset.k?-psort.d:-1};provTable();});
+  $("provTbl").querySelectorAll("tr[data-p]").forEach(tr=>tr.onclick=()=>{sel.value=tr.dataset.p;loadProv(tr.dataset.p);document.getElementById("map-demo").scrollIntoView({behavior:"smooth"});});
+}
+provTable();
+
+</script>
+</body>
+</html>
